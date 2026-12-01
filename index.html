@@ -66,6 +66,20 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .pill.done { color: var(--ink); }
 .pill.live::before { animation: pulse 2.4s ease-in-out infinite; }
 @keyframes pulse { 50% { opacity: 0.25; } }
+.kind.k-tested { color: #9fe0b8; border-color: rgba(95,220,149,0.35); background: rgba(95,220,149,0.06); }
+.kind.k-simulated { color: #a9c8f5; border-color: rgba(120,165,240,0.35); background: rgba(120,165,240,0.06); }
+.kind.k-estimated { color: #ecd29a; border-color: rgba(230,190,110,0.35); background: rgba(230,190,110,0.06); }
+.kind.k-designed { color: #d9dde3; border-color: rgba(220,225,232,0.28); }
+.kind.k-planned { color: #8f949d; border-style: dashed; }
+.legend { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: -6px 0 26px; }
+.legend .kind { font-size: 0.66rem; padding: 3px 9px; }
+.pcard { cursor: pointer; }
+.pcard .cover img { transition: transform .5s ease; }
+.pcard:hover .cover img { transform: scale(1.03); }
+.zoom img { transition: filter .2s; }
+.zoom:hover img { filter: brightness(1.06); }
+.totop { color: var(--muted); text-decoration: none; border: 1px solid var(--line-2); border-radius: 999px; padding: 6px 12px; font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; }
+.totop:hover { color: var(--ink); border-color: #4a515d; }
 .kind { font-family: var(--mono); font-size: 0.63rem; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line-2); padding: 1px 6px; border-radius: 4px; white-space: nowrap; }
 
 /* ---------- Hero ---------- */
@@ -163,7 +177,12 @@ section.band + section.band { border-top: 1px solid var(--line); }
 .prose { display: grid; gap: 16px; max-width: 64ch; }
 
 /* Project cards */
-.pgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.pgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.gallery video { width: 100%; display: block; border-radius: 12px; border: 1px solid var(--line); background: #000; aspect-ratio: 16 / 9; object-fit: cover; }
+[hidden] { display: none !important; }
+.rphoto { margin: 4px 0 18px; }
+.rphoto img { width: 100%; border-radius: 14px; border: 1px solid var(--line); aspect-ratio: 3 / 2; object-fit: cover; object-position: 70% 40%; }
+.rphoto figcaption { color: var(--muted); font-size: 0.85rem; margin-top: 8px; }
 .pcard { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; display: grid; grid-template-rows: auto 1fr; transition: border-color .25s, transform .25s, background .25s; }
 .pcard:hover { border-color: var(--line-2); background: var(--surface-2); transform: translateY(-3px); }
 .cover { aspect-ratio: 4 / 3; background: #0a0c10; position: relative; overflow: hidden; border-bottom: 1px solid var(--line); }
@@ -296,9 +315,9 @@ dialog::backdrop { background: rgba(2,3,5,0.8); backdrop-filter: blur(8px); -web
 .slot { aspect-ratio: 4 / 3; border: 1px dashed var(--line-2); border-radius: 12px; display: grid; place-items: center; text-align: center; padding: 14px; color: var(--faint); font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.06em; text-transform: uppercase; }
 a.slot { text-decoration: none; color: var(--ink); border-style: solid; gap: 8px; }
 a.slot:hover { background: rgba(255,255,255,0.04); }
-.vsec { display: grid; gap: 14px; max-width: 72ch; }
+.vsec { display: grid; gap: 14px; max-width: 72ch; align-content: start; }
 .vsec h4, .vlabel { font-family: var(--mono); font-size: 0.72rem; font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
-.vcols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 48px; }
+.vcols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 48px; align-items: start; }
 .vcols .vsec.wide { grid-column: 1 / -1; }
 .bullets { display: grid; gap: 9px; }
 .bullets li { padding-left: 20px; position: relative; }
@@ -419,7 +438,7 @@ blockquote { margin: 0; padding-left: 18px; border-left: 2px solid #c9ccd2; font
   </div>
 </div>
 
-<footer><div class="wrap"><span id="footName"></span><span>Numbers on this page are labeled designed, simulated, estimated, tested, or planned. Moon map: NASA LRO.</span></div></footer>
+<footer><div class="wrap"><span id="footName"></span><span>Numbers on this page are labeled designed, simulated, estimated, tested, or planned. Moon map: NASA LRO.</span><a class="totop" href="#top">Back to top &uarr;</a></div></footer>
 
 <dialog class="viewer" id="viewer" aria-labelledby="vTitle">
   <div class="vbar"><span class="mono" id="vLabel"></span><button class="x" type="button" data-close aria-label="Close case study">&times;</button></div>
@@ -447,7 +466,7 @@ if (typeof SITE === "undefined" || typeof FEATURED === "undefined") {
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const kind = k => k ? `<span class="kind">${esc(k)}</span>` : "";
+const kind = k => k ? `<span class="kind k-${esc(k)}">${esc(k)}</span>` : "";
 const head = (sec, extra) => { const [l, t, s] = sec || []; return `<div class="band-head"><span class="mono">${esc(l)}</span>${t ? `<h2 class="silver">${esc(t)}</h2>` : ""}${(extra || s) ? `<p>${esc(extra || s)}</p>` : ""}</div>`; };
 const two = n => String(n).padStart(2, "0");
 const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -484,12 +503,12 @@ $("railRocket").innerHTML = rocketSVG("r");
 
 /* Projects */
 function cover(p, i) {
-  const first = (p.images || []).find(m => m.src);
+  const first = p.cover ? ((p.images || []).find(m => m.src === p.cover) || { src: p.cover }) : (p.images || []).find(m => m.src);
   if (first) return `<div class="cover"><img src="${esc(first.src)}" alt="" loading="lazy">${first.credit ? `<span class="credit mono">${esc(first.credit)}</span>` : ""}</div>`;
   return `<div class="cover blank"><span class="crosshair"></span><span class="mono note">Photos and drawings coming</span><span class="idx silver">${two(i + 1)}</span></div>`;
 }
 function pcard(p, i) {
-  return `<article class="pcard">${cover(p, i)}
+  return `<article class="pcard" data-open="${esc(p.id)}">${cover(p, i)}
     <div class="pbody">
       <span class="pill ${p.done ? "done" : "live"}">${esc(p.status)}</span>
       <div><h3>${esc(p.title)}</h3><p class="meta">${esc(p.meta)}</p></div>
@@ -512,18 +531,24 @@ function card(c) {
     <p class="muted" style="font-size:0.9rem">${esc(c.note)}</p></article>`;
 }
 $("projectsBody").innerHTML = head(SECTIONS.projects) +
-  `<div class="pgrid">${FEATURED.map(pcard).join("")}</div>
+  `<div class="legend" aria-label="What the number labels mean">${["tested", "simulated", "estimated", "designed", "planned"].map(kind).join("")}</div>
+   <div class="pgrid">${FEATURED.map(pcard).join("")}</div>
    <h3 class="mono sub-head">${esc(SECTIONS.more[0])}</h3>
    <div class="cards">${CARDS.map(card).join("")}</div>`;
 
 /* Research */
 $("researchBody").innerHTML = head([RESEARCH.label, RESEARCH.title, RESEARCH.role]) +
-  `<div class="research"><div class="prose"><span class="pill done">${esc(RESEARCH.status)}</span>${RESEARCH.body.map(p => `<p>${esc(p)}</p>`).join("")}
-     <div class="cta" style="margin-top:6px"><a class="btn solid" href="${esc(RESEARCH.paperUrl)}">Read the paper (PDF)</a></div></div>
+  `<div class="research"><div class="prose"><span class="pill done">${esc(RESEARCH.status)}</span>${RESEARCH.photo ? `<figure class="rphoto"><img src="${esc(RESEARCH.photo.src)}" alt="${esc(RESEARCH.photo.alt || "")}" loading="lazy">${RESEARCH.photo.caption ? `<figcaption>${esc(RESEARCH.photo.caption)}</figcaption>` : ""}</figure>` : ""}${RESEARCH.body.map(p => `<p>${esc(p)}</p>`).join("")}
+     <div class="cta" style="margin-top:6px"><a class="btn solid" href="${esc(RESEARCH.paperUrl)}">Read the paper (PDF)</a>${RESEARCH.slidesUrl ? `<a class="btn" id="slidesBtn" hidden href="${esc(RESEARCH.slidesUrl)}">View the slides (PDF)</a>` : ""}</div></div>
    <ul class="facts">${RESEARCH.facts.map(([k, v]) => `<li><span class="mono">${esc(k)}</span><span>${esc(v)}</span></li>`).join("")}</ul></div>
    <div class="findings"><h3 class="mono">What I found</h3><ol>${RESEARCH.findings.map(f => `<li>${esc(f)}</li>`).join("")}</ol><p class="take silver">${esc(RESEARCH.conclusion)}</p></div>
    <div class="figs">${RESEARCH.figures.map((f, i) => zoomFig(Object.assign({ paper: true }, f), i === 0 ? "lead" : "")).join("")}</div>
-   <p class="cite">${esc(RESEARCH.paperTitle)} Laurenz Felix, Irvine Hacker Fab, November 2026. The data in these figures comes from the industry and academic sources cited in the paper.</p>`;
+   <p class="cite">${esc(RESEARCH.paperTitle)} Laurenz Felix, Irvine Hacker Fab, November 2026. The data in these figures comes from the industry and academic sources cited in the paper.</p>
+   ${(RESEARCH.also || []).length ? `<h3 class="mono sub-head">Also researching</h3><div class="cards">${RESEARCH.also.map(r => `<article class="card"><div><h3>${esc(r.title)}</h3><p class="meta">${esc(r.meta)}</p></div><span class="pill live">${esc(r.status)}</span><p>${esc(r.body)}</p></article>`).join("")}</div>` : ""}`;
+
+/* The slides button appears only once the PDF has been uploaded. */
+(function () { const b = document.getElementById("slidesBtn"); if (!b || location.protocol === "file:") return;
+  fetch(b.getAttribute("href"), { method: "HEAD" }).then(r => { if (r.ok) b.hidden = false; }).catch(() => {}); })();
 
 /* About */
 $("aboutBody").innerHTML = head(SECTIONS.about) +
@@ -575,7 +600,9 @@ function block(b) {
 }
 function gallery(p) {
   const figs = (p.images || []).map(m => m.video
-    ? `<figure><a class="slot" href="${esc(m.video)}"><span style="font-size:1.4rem">&#9654;</span>Watch the video</a>${m.caption ? `<figcaption>${esc(m.caption)}</figcaption>` : ""}</figure>`
+    ? (/\.(mp4|webm|mov)$/i.test(m.video)
+      ? `<figure><video src="${esc(m.video)}" ${m.poster ? `poster="${esc(m.poster)}"` : ""} controls muted playsinline preload="none"></video>${m.caption ? `<figcaption>${esc(m.caption)}</figcaption>` : ""}</figure>`
+      : `<figure><a class="slot" href="${esc(m.video)}"><span style="font-size:1.4rem">&#9654;</span>Watch the video</a>${m.caption ? `<figcaption>${esc(m.caption)}</figcaption>` : ""}</figure>`)
     : zoomFig(m));
   const empty = SITE.showPlaceholders ? (p.slots || []).map(s => `<figure><div class="slot">${esc(s)}</div></figure>`) : [];
   return (figs.length || empty.length) ? `<div class="gallery">${figs.join("")}${empty.join("")}</div>` : "";
