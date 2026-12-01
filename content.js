@@ -26,7 +26,7 @@ const SITE = {
   lede: "Chemical engineering, specializing in <b>energy and sustainability</b>, with a materials science minor. I build <b>rockets and spacecraft propulsion</b>, and I'm chasing a career in space.",
   secondHeadline: "Chemistry first. Then hardware.",
   secondLede: "I research the chemistry behind chipmaking, and I build <b>thrusters, rockets, and the rigs to test them</b>. The question I keep asking is what a part is made of and why.",
-  now: "Finished my PFAS research paper and presenting it Nov 23, working through the valve trade study for our CubeSat thruster, and assembling my Level 1 rocket.",
+  now: "Finalizing the design of my Level 1 rocket for its Dec 12 certification launch, working through the valve trade study for our CubeSat thruster, and getting my EDF wing ready for first flight.",
   resumeUrl: "files/Laurenz_Felix_Resume.pdf",  // the PDF lives in the files folder
   showTeamDetails: false,                        // flip to true once the SEDS lead approves sharing trade study results
   game: true,                                    // the "Fly the rocket" game button (computers only); set false to remove it
@@ -136,6 +136,8 @@ const FEATURED = [
       { src: "images/edf-stand.jpg", alt: "The black 50 mm ducted fan mounted on a 3D-printed stand that presses on a silver 5 kg load cell.", caption: "The fan on the v4 thrust stand, pushing on the 5 kg load cell." },
       { src: "images/edf-loadcell.jpg", alt: "The empty printed stand with the load cell wired to an HX711 board and an Arduino Nano on a breadboard.", caption: "Load cell, HX711, and Nano before the fan went on." },
       { src: "images/edf-bench-wiring.png", paper: true, alt: "Wiring diagram: load cell to HX711 to Arduino Nano, Nano to ESC signal, 3S LiPo through a watt meter to the ESC, ESC to the fan.", caption: "Bench wiring." },
+      { src: "images/edf-slide-rail.jpg", alt: "The fan nacelle held above the thrust stand, showing the printed rail that slides into the stand's mount.", caption: "The slide-on rail. The nacelle slides in and locks with an M3 screw." },
+      { src: "images/edf-mount-versions.jpg", alt: "Two black printed nacelle cradles side by side, each with a motor mounting face, showing changes between versions.", caption: "Two versions of the nacelle cradle. I adjusted the design after each fit check." },
       { src: "images/edf-nacelle.jpg", alt: "The black printed flying wing seen from behind, showing the round slide-on nacelle mount at the center.", caption: "The slide-on nacelle mount on the wing." },
       { src: "images/edf-flight-board.png", paper: true, alt: "Layout plan for a 5 by 7 cm perfboard: Arduino Nano, HC-12 radio, a voltage divider, a STEMMA QT header, and servo and ESC headers.", caption: "Planned perfboard layout for the flight electronics (v2)." }
     ],
@@ -251,9 +253,12 @@ const CARDS = [
     status: "Launching Dec 12, 2026 at ROCstock, Lucerne Valley",
     summary: "My certification rocket, designed for maximum apogee. I picked a Von Karman nose cone because it is the most efficient shape, it looks beautiful, and it simulated best.",
     spec: [
-      ["Apogee", "974 m", "simulated"],
-      ["Max velocity", "Mach 0.65", "simulated"],
-      ["Stability", "1.99 cal", "simulated"],
+      ["Apogee", "904 m at 12.4 s", "simulated"],
+      ["Max velocity", "179 m/s (Mach 0.53)", "simulated"],
+      ["Rail exit speed", "19.2 m/s off a 7 ft rail", "simulated"],
+      ["Stability", "1.58 cal at rail exit, 2.6 cal at burnout", "simulated"],
+      ["Ejection delay", "10 s set, 10.4 s optimum", "simulated"],
+      ["Landing speed", "5.9 m/s under a 36 in chute", "simulated"],
       ["Nose cone, printed PETG", "148 g", "tested"],
       ["Avionics bay", "v3, after drop tests broke v1 and v2", "tested"],
       ["Bay print", "PETG, 2 walls, 15% gyroid, 0.16 mm layers", "designed"],
@@ -261,7 +266,12 @@ const CARDS = [
       ["Motor", "AeroTech H135W", "designed"]
     ],
     images: [
-      { src: "images/l1-openrocket.png", paper: true, alt: "OpenRocket side view of the rocket: Von Karman nose cone, two body tubes, and three swept fins, with the center of gravity ahead of the center of pressure.", caption: "My OpenRocket model. Length 109 cm, 581 g without the motor (simulated)." },
+      { src: "images/l1-omega-concept.jpg", paper: true, alt: "Render of the rocket in flight: white body with OMEGA in navy letters, a gold omega symbol, gold and navy bands, and navy swept fins.", caption: "Concept render of the OMEGA paint scheme." },
+      { src: "images/l1-omega-angles.jpg", paper: true, alt: "The OMEGA rocket render shown from four sides: front, right, rear, and left.", caption: "Paint scheme from all four sides." },
+      { src: "images/l1-openrocket.png", paper: true, alt: "OpenRocket side view of the rocket: Von Karman nose cone, two body tubes, and three swept fins, with the center of gravity ahead of the center of pressure.", caption: "My OpenRocket model, 1,044 g at liftoff with the motor (simulated)." },
+      { src: "images/l1-openrocket-sim.png", paper: true, alt: "Four OpenRocket plots: altitude peaking at 904 m at 12.4 s, vertical velocity peaking at 179 m/s before burnout, H135W thrust curve over about 2 s, and stability margin rising from 1.58 to 2.6 calibers during the burn.", caption: "Simulated flight on the H135W with a 10 s delay, 5 mph wind, and a 7 ft rail. The delay lands 0.3 s before apogee, close to the 10.4 s optimum." },
+      { src: "images/l1-sled-rings.jpg", alt: "The printed avionics sled on a table, with round centering ends and the logger, barometer, IMU, and GPS boards mounted along it.", caption: "The avionics sled with its round centering ends." },
+      { src: "images/l1-bulkhead.jpg", alt: "A black printed bulkhead with a center hole seated inside the end of the body tube.", caption: "Printed PETG bulkhead seated in the body tube." },
       { src: "images/l1-avionics-sled.jpg", alt: "The printed avionics sled held in one hand: a Feather RP2040 Adalogger with a microSD card, a BMP581 barometer, an MPU-6050 IMU, and a GPS module, linked by STEMMA QT cables.", caption: "The flight logger on its sled: RP2040 logger with microSD, barometer, IMU, and GPS." }
     ],
     note: "I designed the nose cone, fins, centering rings, and avionics bay in SolidWorks. The bay took three versions. v1 was too thin to protect the electronics, and v2 was one piece, hard to print, and still too thin. Loaded with the electronics and standoffs, both broke when I dropped them at an angle. v3 is lighter and stays inside the body tube, so it never gets thrown out at ejection. The logger records to a microSD card. I may add an HC-12 radio for live telemetry, or keep it a pure data logger. Splitting at the coupler keeps the bay away from motor heat, and the charge only has to separate one joint instead of pushing off the nose cone. The tradeoff is a slightly more top-heavy rocket."
@@ -308,8 +318,8 @@ const ABOUT = {
   links: [["Watch one of my videos", "https://youtu.be/hvHscqjvV-I"]],
   galleryTitle: "Then and now",
   gallery: [
-    { src: "images/maker-space.jpg", alt: "A corner of a garage set up as a workshop: a desk with two laptops, a Bambu Lab 3D printer on a workbench, a cutting mat, pegboard, shelves, and a sewing machine on the top shelf.", caption: "My corner of the garage maker space. Pegboard and the rest of the tools coming soon." },
-    { src: "images/workbench.jpg", alt: "An electronics bench: a Rigol oscilloscope, a Hakko soldering station, a hot air rework station, flux, and a perfboard held in a helping-hands clamp on a blue mat.", caption: "My electronics bench, where the perfboards get soldered." },
+    { src: "images/maker-space.jpg", alt: "A corner of a garage set up as a workshop: a desk with two laptops, a Bambu Lab 3D printer on a workbench, a cutting mat, pegboard, shelves, and a sewing machine on the top shelf.", caption: "My garage maker space: the pegboard and power tools, my desk, and the 3D printers." },
+    { src: "images/workbench.jpg", alt: "My roommate's electronics bench: a Rigol oscilloscope, a Hakko soldering station, a hot air rework station, flux, and a perfboard held in a helping-hands clamp on a blue mat.", caption: "My roommate's electronics bench. He studies electrical engineering, and I use it to test and solder my avionics." },
     { src: "images/kid-stool.jpg", alt: "Laurenz as a toddler in a red and navy striped sweater, sitting on a blue and white ceramic stool.", caption: "Me as a kid at the airport." },
     { src: "images/kid-juice.jpg", alt: "Laurenz as a toddler in the same striped sweater, drinking from a juice box.", caption: "Same airport trip." }
   ],
