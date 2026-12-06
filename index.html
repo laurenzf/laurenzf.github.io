@@ -628,7 +628,7 @@ function drawings(p) {
 }
 function openProject(id, fromHash) {
   const i = FEATURED.findIndex(p => p.id === id); if (i < 0) return;
-  const p = FEATURED[i], blocks = p.blocks.slice();
+  const p0 = FEATURED[i], p = SITE.showTeamDetails && p0.teamImages ? Object.assign({}, p0, { images: (p0.images || []).concat(p0.teamImages) }) : p0, blocks = p.blocks.slice();
   if (SITE.showTeamDetails && p.teamOnly) blocks.splice(1, 0, { h: "Trade study results", list: p.teamOnly });
   const links = (p.links || []).map(([t, u]) => `<a class="btn sm" href="${esc(u)}">${esc(t)} &nearr;</a>`).join("");
   $("vLabel").textContent = `Case study ${two(i + 1)} of ${two(FEATURED.length)}`;

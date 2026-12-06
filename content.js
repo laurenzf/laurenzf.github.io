@@ -155,29 +155,47 @@ const FEATURED = [
     title: "Cold-gas thruster for a 12U CubeSat",
     meta: "Drag Sail Deorbit CubeSat · SEDS UCI · Propulsion Engineer · Oct 2026 to present",
     status: "In progress", done: false,
-    summary: "A nitrogen cold-gas reaction control system for a student-built satellite. I co-design the thruster in CAD with a teammate who leads the nozzle geometry, and I own the solenoid valves and pressure transducers.",
+    summary: "A nitrogen cold-gas reaction control system for a student-built satellite. I own the valves and the throat and nozzle hardware: picking parts, sizing the throat from vendor data, and drawing ground and flight versions of the nozzle.",
     stats: [
-      ["~76 s", "Vacuum specific impulse, ideal-gas calculation", "designed"],
-      ["0.20 to 0.28 mm", "Nozzle throat for 75 mN at 200 to 100 psi", "designed"],
-      ["50 mN to 1 N", "Thrust levels run in SolidWorks Flow Simulation", "simulated"]
+      ["0.30 mm", "Sapphire jewel orifice as the nozzle throat", "designed"],
+      ["0.84", "Discharge coefficient I backed out of the vendor's flow chart", "estimated"],
+      ["~71 s", "Ideal vacuum Isp with cold N2 (-15 C) at an expansion ratio of 100", "designed"],
+      ["~48 mN", "Ground thrust per thruster at 90 psig, from the flow chart", "estimated"]
     ],
     blocks: [
       { h: "My part", list: [
-        "Co-designing the thruster in CAD and running flow simulations to study how the nozzle expands the gas.",
+        "I own the valves and the throat and nozzle hardware on the propulsion subteam, and I write the requirements for the thruster assembly.",
         "Selecting the solenoid valves and pressure transducers through a trade study. I score each option on propellant compatibility, pressure rating, flow, response time, leak rate, cycle life, power, mass, temperature range, flight heritage, cost, and lead time.",
-        "Writing the requirements for the thruster assembly. Several values are still open.",
-        "Sizing the feed lines. For nitrogen at 20 °C with a 30 m/s velocity limit, the minimum inner diameter per thruster comes out to 0.82, 0.67, and 0.58 mm at 100, 150, and 200 psi (designed)."
+        "Sizing the feed lines. For nitrogen at 20 C with a 30 m/s velocity limit, the minimum inner diameter per thruster comes out to 0.82, 0.67, and 0.58 mm at 100, 150, and 200 psi (designed)."
       ]},
-      { h: "The materials question", p: "The hardest tradeoff so far is the valve seal. One seal material holds much higher pressure but only works over a narrow temperature range. The other handles more heat at a lower pressure rating. Which one wins depends on the feed pressure the team settles on." },
-      { h: "What I learned", p: "I came in confident that I understood thrusters from reading about rocket engines. A cold-gas system turned out to be its own steep learning curve." },
-      { h: "Still open", p: "Feed pressure, thruster count, and layout are under study by the team. The numbers above are design calculations, not measurements." }
+      { h: "Sizing the throat", list: [
+        "The throat is a sapphire jewel orifice: sharp-edged, cheap, and sold with a published flow chart.",
+        "My first sizing assumed a perfect orifice. A sharp-edged hole only passes about 85% of the ideal flow, so I backed the real discharge coefficient (0.84) out of the vendor's air chart and resized. That made the hole about 8% bigger.",
+        "The vendor's fittings are brass and rated to 100 psig, so ground tests have to stay at or below 90 psig. Flight would need the jewel pressed into a custom stainless body.",
+        "I also checked a teammate's sizing script against my own calculations. The results matched, and I flagged a few assumptions in it, like a gas temperature that was too warm for flight."
+      ]},
+      { h: "One jewel, two nozzles", list: [
+        "Ground version: the jewel with a short straight bore after it, because a long expanding nozzle at sea level would make the flow separate.",
+        "Flight version: the same jewel feeding a 15 degree cone out to 3.0 mm, an expansion ratio of 100, in a 316 stainless body about 1.8 g (designed).",
+        "The bore right after the jewel is 0.35 mm, a bit bigger than the 0.30 mm jewel, so the jewel always sets the flow and the metal never does.",
+        "I generated the geometry from a script with Claude's help, so changing one number rebuilds every part."
+      ]},
+      { h: "Choosing the expansion ratio", p: "Going from an expansion ratio of 50 to 100 only buys about 1.3 s of Isp. Cold nitrogen also cools so much through the nozzle that, on paper, it crosses its condensation line around a ratio of 14. So bigger is not automatically better, and the cone vs bell and 50 vs 100 choice is still open." },
+      { h: "The materials question", p: "The hardest tradeoff so far is the valve seal. One seal material holds much higher pressure but only works over a narrow temperature range. The other handles more heat at a lower pressure rating. Which one wins depends on the feed pressure the team settles on. For bench testing I'd use a cheap off-the-shelf valve, and the flight valve stays open until we can get one with flight heritage or qualify one ourselves." },
+      { h: "Still open", p: "Flight chamber pressure, the flight valve, and the final nozzle shape are still being decided with the team. Nothing has been ordered or tested yet, so every number here is a calculation, not a measurement." }
     ],
     teamOnly: [
       "Valve trade study result: the Lee IEP solenoid valve is the baseline pick at 77.5%. It responds in about 0.5 ms and has CubeSat heritage.",
-      "Transducer trade study result: the Bradford mini-SAPT scored highest at 76%."
+      "Transducer trade study result: the Bradford mini-SAPT scored highest at 76%.",
+      "Layout check: the first 8-thruster layout stuck out past the spacecraft envelope, so I moved the thrusters inward and rechecked the torques: about 16 mN-m in roll and pitch and 10 mN-m in yaw at 50 mN per thruster (designed)."
     ],
-    slots: ["Thruster CAD", "Flow simulation plot"],
+    teamImages: [
+      { src: "images/thruster-layout.png", paper: true, alt: "Simple CAD of the spacecraft envelope, 226.3 by 226.3 by 340.5 mm, with eight thruster cylinders placed at the corners and sides, shown in iso, front, and top views.", caption: "The 8-thruster layout after I moved the thrusters inside the envelope (designed)." }
+    ],
+    slots: [],
     images: [
+      { src: "images/thruster-nozzle-section.png", paper: true, alt: "Half-section drawing of the flight nozzle: a 10-32 threaded body, a blue sapphire jewel throat of 0.30 mm at 6 mm, and a 15 degree cone opening to a 3.0 mm exit.", caption: "Flight nozzle cross-section: the jewel throat and the 15 degree cone (designed)." },
+      { src: "images/thruster-expansion-ratio.png", paper: true, alt: "Three charts versus expansion ratio: ideal vacuum Isp flattening out above 50, exit gas temperature dropping below the nitrogen condensation line near 14, and exit pressure falling far below sea level.", caption: "Why a bigger nozzle stops paying off with cold nitrogen. Ideal-gas calculation, not a measurement." },
       { src: "images/seds-dragsail-concept.jpg", paper: true, credit: "Concept sketch by SEDS leads", alt: "Line sketch of the Drag Sail Deorbit craft: a CubeSat body with a capture net on top, magnetic detumblers, thrusters on the sides, and four booms holding sail panels below.", caption: "Preliminary concept sketch of the whole craft, shared by the SEDS project leads. Not my drawing and not the final design. Thruster count is still under study." }
     ],
     drawings: []
