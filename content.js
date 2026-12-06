@@ -121,12 +121,15 @@ const FEATURED = [
       ]},
       { h: "Design changes", list: [
         "The nacelle now slides onto rails and locks with an M3 screw, so I can swap it later without it being stuck to the firewall.",
+        "Test nacelles are printed in PETG while I settle the design. The flight version will be PA-CF for heat resistance, which my printer's AMS HT can run.",
+        "The airframe is PETG with carbon fiber spars.",
         "The flight electronics are moving onto a soldered perfboard: the Nano, headers that take STEMMA cables, and a power rail.",
-        "My L1 rocket's data logger is taking some of the sensors, so the plane gets its own separate sensor bay that plugs in with STEMMA cables."
+        "My L1 rocket's data logger is taking some of the sensors, so the plane gets its own separate sensor bay that plugs in with STEMMA cables. The same IMU and barometer setup carries over to my TVC rocket."
       ]},
       { h: "Ground station", list: [
         "An HC-12 radio on a 3 x 7 cm perfboard that plugs into my laptop through a USB serial adapter. The plan is to fly the plane from an Xbox controller over this link.",
         "Built, and housed in a two-piece PLA case I designed around the measured board, with a USB slot and a window over the antenna.",
+        "Bench radio test: 10 of 10 packets made it through in both directions. The plane's firmware cuts the throttle if it loses the radio link for 500 ms (the thrust bench has its own 300 ms cutoff on the USB link).",
         "I also laid out the flight board as a 72 x 40 mm two-layer PCB in KiCad with the same pinout, so the firmware won't change. It passes DRC and isn't ordered yet."
       ]},
       { h: "Learning the Arduino IDE", p: "This project is where I am getting good at the Arduino IDE: reading the HX711 directly, driving the ESC with servo pulses, writing a serial protocol to a Python script on my laptop, and building in failsafes. I wrote the code with AI assistance and test every piece on the bench." },
@@ -180,6 +183,7 @@ const FEATURED = [
         "The bore right after the jewel is 0.35 mm, a bit bigger than the 0.30 mm jewel, so the jewel always sets the flow and the metal never does.",
         "I generated the geometry from a script with Claude's help, so changing one number rebuilds every part."
       ]},
+      { h: "Learning flow simulation", p: "Before the design settled, I set up my first SolidWorks Flow Simulation study on an early 75 mN conical nozzle: nitrogen in, Mach contours through the throat and out the exit. It taught me how to set up boundary conditions, goals, and the mesh around a tiny throat. I treat it as practice, not a validated result." },
       { h: "Choosing the expansion ratio", p: "Going from an expansion ratio of 50 to 100 only buys about 1.3 s of Isp. Cold nitrogen also cools so much through the nozzle that, on paper, it crosses its condensation line around a ratio of 14. So bigger is not automatically better, and the cone vs bell and 50 vs 100 choice is still open." },
       { h: "The materials question", p: "The hardest tradeoff so far is the valve seal. One seal material holds much higher pressure but only works over a narrow temperature range. The other handles more heat at a lower pressure rating. Which one wins depends on the feed pressure the team settles on. For bench testing I'd use a cheap off-the-shelf valve, and the flight valve stays open until we can get one with flight heritage or qualify one ourselves." },
       { h: "Still open", p: "Flight chamber pressure, the flight valve, and the final nozzle shape are still being decided with the team. Nothing has been ordered or tested yet, so every number here is a calculation, not a measurement." }
@@ -195,6 +199,7 @@ const FEATURED = [
     slots: [],
     images: [
       { src: "images/thruster-nozzle-section.png", paper: true, alt: "Half-section drawing of the flight nozzle: a 10-32 threaded body, a blue sapphire jewel throat of 0.30 mm at 6 mm, and a 15 degree cone opening to a 3.0 mm exit.", caption: "Flight nozzle cross-section: the jewel throat and the 15 degree cone (designed)." },
+      { src: "images/thruster-first-flowsim.png", paper: true, alt: "SolidWorks Flow Simulation cut plot of a conical converging-diverging nozzle, colored by Mach number from 0 in the inlet to about 5 at the exit.", caption: "My first SolidWorks Flow Simulation: an early 75 mN conical nozzle, before the dimensions were final. Mach contours from my run, not validated (simulated)." },
       { src: "images/thruster-expansion-ratio.png", paper: true, alt: "Three charts versus expansion ratio: ideal vacuum Isp flattening out above 50, exit gas temperature dropping below the nitrogen condensation line near 14, and exit pressure falling far below sea level.", caption: "Why a bigger nozzle stops paying off with cold nitrogen. Ideal-gas calculation, not a measurement." },
       { src: "images/seds-dragsail-concept.jpg", paper: true, credit: "Concept sketch by SEDS leads", alt: "Line sketch of the Drag Sail Deorbit craft: a CubeSat body with a capture net on top, magnetic detumblers, thrusters on the sides, and four booms holding sail panels below.", caption: "Preliminary concept sketch of the whole craft, shared by the SEDS project leads. Not my drawing and not the final design. Thruster count is still under study." }
     ],
@@ -205,17 +210,19 @@ const FEATURED = [
     title: "Thrust vector control rocket",
     meta: "Personal project · Jun 2026 to present",
     status: "In design · Gimbal survey done", done: false,
-    summary: "A rocket that steers by gimbaling its motor, with self-landing as the long-term goal. Nothing is built yet. So far I have simulations, the avionics parts on hand, and a survey of 12 published gimbal designs.",
+    summary: "A rocket that steers by gimbaling its motor. The goal is self-leveling first, then self-landing. Nothing is built yet. So far I have simulations, the avionics parts on hand, and a survey of 12 published gimbal designs.",
     stats: [
       ["Estes F15", "Motor the design is sized around", "designed"],
       ["2-axis", "Servo gimbal with metal-gear servos", "planned"],
+      ["679 g", "Simulated liftoff mass with avionics and battery, over my 595 g limit", "simulated"],
       ["Step 1", "Static-fire rig with a 50 mm fan as a reusable stand-in thruster", "planned"]
     ],
     blocks: [
       { h: "The plan", list: [
         "Build a static-fire gimbal rig first, using a 50 mm electric ducted fan in place of a rocket motor so I can test the gimbal again and again.",
-        "Fly thrust vector control on an Estes F15.",
-        "Work toward a rocket that lands itself."
+        "Fly thrust vector control on an Estes F15, starting with a rocket that holds itself level.",
+        "Work toward a rocket that lands itself.",
+        "Cut mass. My OpenRocket model comes out at 679 g with the avionics and battery, so the design is still over its 595 g liftoff limit."
       ]},
       { h: "Gimbal design survey", p: "Before starting CAD, I surveyed 12 published TVC gimbal designs, from hobby mounts to a SEDS UCSD liquid-engine gimbal, and judged each one against my build: an Estes F15 with a 25.26 N peak, a 595 g liftoff limit, MG90S servos, and a 74 mm airframe. Every number in the survey links back to its source, and my comments on fit are opinions, not test results." },
       { h: "What the survey showed", list: [
@@ -240,7 +247,7 @@ const FEATURED = [
     title: "Fire-extinguishing rover",
     meta: "FUSION Engineering Project · Mechanical Subteam · Jan to Jun 2026",
     status: "Finished", done: true,
-    summary: "A rover that drives over rough terrain and puts out fires. On a 16-person team (14 members and 2 directors), I was on the 6-person mechanical subteam, where a teammate and I designed the water delivery system: the pump, a two-axis nozzle gimbal, and a gravity-fed tank of about 400 mL.",
+    summary: "A rover that drives over rough terrain and puts out fires. On a 16-person team (14 members and 2 directors), I was on the 6-person mechanical subteam, where a teammate and I designed the water delivery system: picking the pump, a two-axis nozzle gimbal, and a gravity-fed tank of about 400 mL.",
     stats: [
       ["~80%+", "Target accuracy, best of all teams", "tested"],
       ["~2 min", "Course time. The next team took 4 min", "tested"],
@@ -250,15 +257,16 @@ const FEATURED = [
       { h: "My part", list: [
         "Sketched the concept, worked out how the pieces fit together, and made the first CAD. My teammate cleaned up and refined the models.",
         "Proposed the two-axis gimbal. The chassis was a rocker-bogie, like the Mars rovers, so the body tilted on rough ground. I borrowed the idea from camera stabilizers to keep the stream on target.",
-        "Chose a gravity-fed tank to take load off the motors.",
-        "Wrote Python calculations to estimate stream velocity, range, and height from the specs of the pump we bought (estimated)."
+        "Started with a custom pump in CAD, then switched to an off-the-shelf pump once we ran into fluid problems we hadn't planned for.",
+        "Chose a gravity-fed tank to take load off the pump.",
+        "Built an AI-assisted Python model that graphed exit velocity, max height, and range against pump pressure and tube length, ignoring air drag (estimated)."
       ]},
       { h: "The build, from our poster", list: [
         "PVC pipe frame with printed PETG connectors and wood decks, 17.3 x 17 x 15 in.",
         "12.52 lb without water.",
         "Build cost: $277.62 for mechanical parts and $378.05 for electrical hardware."
       ]},
-      { h: "What went wrong", p: "Late in the build, the water system leaked from almost every joint, and the water shorted the electrical team's PCB. We had spares, but the leak had to be fixed first. I sealed every tube joint with silicone and sanded the printed nozzle smooth so drops stopped clinging to the tip and dripping. We added a drip tray under the nozzle and covered the PCB. Our plastic-gear servos also burned out, so we upgraded to metal-gear servos and I redesigned their housings in CAD. After a lot of testing, the rover ran clean at competition." },
+      { h: "What went wrong", p: "Late in the build, the water system leaked from almost every joint, and the water shorted the electrical team's PCB. We had spares, but the leak had to be fixed first. I sealed every tube joint with silicone and sanded the printed nozzle smooth so drops stopped clinging to the tip and dripping. We added a drip tray under the nozzle, covered the PCB, and rerouted the water lines away from the electronics so it couldn't short again. Our plastic-gear servos also burned out, so we upgraded to metal-gear servos and I redesigned their housings in CAD. After a lot of testing, the rover ran clean at competition." },
       { h: "What I would do differently", p: "Take on more of the CAD myself, refine the gimbal further, and add a way to change the stream so one nozzle can do more than shoot straight." }
     ],
     slots: ["Gimbal and nozzle CAD", "Servo housing, before and after"],
@@ -304,7 +312,7 @@ const CARDS = [
       { src: "images/l1-bulkhead.jpg", alt: "A black printed bulkhead with a center hole seated inside the end of the body tube.", caption: "Printed PETG bulkhead seated in the body tube." },
       { src: "images/l1-avionics-sled.jpg", alt: "The printed avionics sled held in one hand: a Feather RP2040 Adalogger with a microSD card, a BMP581 barometer, an MPU-6050 IMU, and a GPS module, linked by STEMMA QT cables.", caption: "The flight logger on its sled: RP2040 logger with microSD, barometer, IMU, and GPS." }
     ],
-    note: "I designed the nose cone, fins, centering rings, and avionics bay in SolidWorks. The bay took three versions. v1 was too thin to protect the electronics, and v2 was one piece, hard to print, and still too thin. Loaded with the electronics and standoffs, both broke when I dropped them at an angle. v3 is lighter and stays inside the body tube, so it never gets thrown out at ejection. The logger records to a microSD card, and I plan to fly it as a pure data logger with no radio. Splitting at the coupler keeps the bay away from motor heat, and the charge only has to separate one joint instead of pushing off the nose cone. The tradeoff is a slightly more top-heavy rocket. I also added an onboard camera: an ESP32-S3 board whose lens pokes through the tube wall. It runs on its own battery, 5 V boost converter, and MOSFET switch armed by a pull pin, so a camera fault can't take down the flight logger. The holder is four parts that each print flat, because supports damage my PEI plate. Calipers put the tube at 74.2 mm, not the 74.47 mm I had assumed, and printed ribs need a little interference, so I printed a 74.5 mm test ring and then went to 74.7 mm for the module. The camera now boots and joins Wi-Fi with its PSRAM turned off, and confirming the video stream is next."
+    note: "I designed the nose cone, fins, centering rings, and avionics bay in SolidWorks. The nose cone is modeled from the Von Karman equation and printed in PETG. The fins and centering rings are laser-cut plywood, epoxied into the airframe. The bay took three versions. v1 was too thin to protect the electronics, and v2 was one piece, hard to print, and still too thin. Loaded with the electronics and standoffs, both broke when I dropped them at an angle. v3 is lighter and stays inside the body tube, so it never gets thrown out at ejection. The logger records to a microSD card, and I plan to fly it as a pure data logger with no radio. Splitting at the coupler keeps the bay away from motor heat, and the charge only has to separate one joint instead of pushing off the nose cone. The tradeoff is a slightly more top-heavy rocket. I also added an onboard camera: an ESP32-S3 board whose lens pokes through the tube wall. It runs on its own battery, 5 V boost converter, and MOSFET switch armed by a pull pin, so a camera fault can't take down the flight logger. The holder is four parts that each print flat, because supports damage my PEI plate. Calipers put the tube at 74.2 mm, not the 74.47 mm I had assumed, and printed ribs need a little interference, so I printed a 74.5 mm test ring and then went to 74.7 mm for the module. The camera module is the rocket's second bay, separate from the avionics bay. The camera now boots and joins Wi-Fi with its PSRAM turned off, and confirming the video stream is next."
   }
 ];
 
