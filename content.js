@@ -26,7 +26,7 @@ const SITE = {
   lede: "Chemical engineering, specializing in <b>energy and sustainability</b>, with a materials science minor. I build <b>rockets and spacecraft propulsion</b>, and I'm chasing a career in space.",
   secondHeadline: "Chemistry first. Then hardware.",
   secondLede: "I research the chemistry behind chipmaking, and I build <b>thrusters, rockets, and the rigs to test them</b>. The question I keep asking is what a part is made of and why.",
-  now: "Finalizing the design of my Level 1 rocket for its Dec 12 certification launch, working through the valve trade study for our CubeSat thruster, and getting my EDF wing ready for first flight.",
+  now: "Finishing my Level 1 rocket and its onboard camera before the rescheduled cert launch in early 2027, working through the valve trade study for our CubeSat thruster, and getting my EDF wing ready for first flight.",
   resumeUrl: "files/Laurenz_Felix_Resume.pdf",  // the PDF lives in the files folder
   showTeamDetails: false,                        // flip to true once the SEDS lead approves sharing trade study results
   game: true,                                    // the "Fly the rocket" game button (computers only); set false to remove it
@@ -79,8 +79,9 @@ const RESEARCH = {
     ["Method", "Literature review using four of the 12 Principles of Green Chemistry: prevention, safer chemicals, catalysis, and design for degradation."]
   ],
   also: [
-    { title: "Traditional vs. nuclear rocket propulsion", meta: "CBE 176 group project · Team of 5 · UC Irvine · Fall 2026", status: "Research phase · Due Dec 9, 2026",
-      body: "A five-person group project for my CBE 176 class comparing traditional rocket propulsion with nuclear propulsion. We are still researching and have not split up the sections yet, so there are no results so far." }
+    { title: "Nuclear thermal rockets vs. chemical rockets", meta: "CBE 176 group presentation · Team of 5 · UC Irvine · Fall 2026", status: "My slides done · Due Dec 9, 2026",
+      body: "Our group covered how a nuclear thermal rocket works and how it compares with a chemical rocket. My section was the state of the art, backed by data from peer-reviewed papers and NASA reports. Nuclear roughly doubles specific impulse (about 900 s vs 452 s for the RS-25) but has around 1/20 the thrust-to-weight, so it fits long burns in space, not launch. The real bottleneck is materials: hot hydrogen erodes and cracks the fuel, so Isp is capped by how hot the fuel can survive. I compared graphite composite, cermet, and TRISO fuels, traced the Rover/NERVA ground tests through DARPA's DRACO program (canceled in 2025), and closed on nuclear electric propulsion as the likely next step.",
+      slidesUrl: "files/Felix_NTR_Slides.pdf" }
   ],
   figures: [
     { src: "images/pfas-fate.png", alt: "Bar chart of where photolithography PFAS ends up in 2024: wastewater 48.2%, incinerated solvent waste 47.8%, collected aqueous waste 2.8%, solid waste 0.5%, dry etching 0.5%, stays in the chip 0.1%.", caption: "Where the PFAS used in lithography ends up, from Dammel and Speed's 2024 mass-balance model. My chart." },
@@ -122,10 +123,15 @@ const FEATURED = [
         "The flight electronics are moving onto a soldered perfboard: the Nano, headers that take STEMMA cables, and a power rail.",
         "My L1 rocket's data logger is taking some of the sensors, so the plane gets its own separate sensor bay that plugs in with STEMMA cables."
       ]},
+      { h: "Ground station", list: [
+        "An HC-12 radio on a 3 x 7 cm perfboard that plugs into my laptop through a USB serial adapter. The plan is to fly the plane from an Xbox controller over this link.",
+        "Built, and housed in a two-piece PLA case I designed around the measured board, with a USB slot and a window over the antenna.",
+        "I also laid out the flight board as a 72 x 40 mm two-layer PCB in KiCad with the same pinout, so the firmware won't change. It passes DRC and isn't ordered yet."
+      ]},
       { h: "Learning the Arduino IDE", p: "This project is where I am getting good at the Arduino IDE: reading the HX711 directly, driving the ESC with servo pulses, writing a serial protocol to a Python script on my laptop, and building in failsafes. I wrote the code with AI assistance and test every piece on the bench." },
       { h: "Next", list: [
         "Finish the perfboard and the sensor bay.",
-        "Add a camera: a live feed on the plane, and a recorded one on my rocket.",
+        "Range test the radio link, then add a live camera feed on the plane.",
         "First flight. The same 50 mm fan and bench are also step 1 of my thrust vector control rocket."
       ]}
     ],
@@ -250,7 +256,7 @@ const CARDS = [
   {
     title: "Level 1 high-power rocket",
     meta: "Zotckets at UCI · Sep 2026 to present",
-    status: "Launching Dec 12, 2026 at ROCstock, Lucerne Valley",
+    status: "Cert launch moved to Jan or Feb 2027 after rain canceled December",
     summary: "My certification rocket, designed for maximum apogee. I picked a Von Karman nose cone because it is the most efficient shape, it looks beautiful, and it simulated best.",
     spec: [
       ["Apogee", "904 m at 12.4 s", "simulated"],
@@ -259,7 +265,11 @@ const CARDS = [
       ["Stability", "1.58 cal at rail exit, 2.6 cal at burnout", "simulated"],
       ["Ejection delay", "10 s set, 10.4 s optimum", "simulated"],
       ["Landing speed", "5.9 m/s under a 36 in chute", "simulated"],
-      ["Nose cone, printed PETG", "148 g", "tested"],
+      ["Nose cone, printed PETG", "148 g off the printer, before filler and paint", "tested"],
+      ["Flight logger", "Feather RP2040 with barometer, IMU, GPS, and a 440 mAh LiPo", "designed"],
+      ["Camera", "ESP32-S3 board on its own battery, isolated from the logger", "designed"],
+      ["Camera ring fit", "74.7 mm ribs in a 74.2 mm measured tube", "tested"],
+      ["Camera apogee cost", "About 20 m, before final weigh-in", "simulated"],
       ["Avionics bay", "v3, after drop tests broke v1 and v2", "tested"],
       ["Bay print", "PETG, 2 walls, 15% gyroid, 0.16 mm layers", "designed"],
       ["Separation", "At the coupler, not the nose cone", "designed"],
@@ -270,11 +280,12 @@ const CARDS = [
       { src: "images/l1-omega-angles.jpg", paper: true, alt: "The OMEGA rocket render shown from four sides: front, right, rear, and left.", caption: "Paint scheme from all four sides." },
       { src: "images/l1-openrocket.png", paper: true, alt: "OpenRocket side view of the rocket: Von Karman nose cone, two body tubes, and three swept fins, with the center of gravity ahead of the center of pressure.", caption: "My OpenRocket model, 1,044 g at liftoff with the motor (simulated)." },
       { src: "images/l1-openrocket-sim.png", paper: true, alt: "Four OpenRocket plots: altitude peaking at 904 m at 12.4 s, vertical velocity peaking at 179 m/s before burnout, H135W thrust curve over about 2 s, and stability margin rising from 1.58 to 2.6 calibers during the burn.", caption: "Simulated flight on the H135W with a 10 s delay, 5 mph wind, and a 7 ft rail. The delay lands 0.3 s before apogee, close to the 10.4 s optimum." },
+      { src: "images/l1-camera-module-cad.png", paper: true, alt: "CAD render of the camera module: a long printed spine with mounts for the camera board and battery, between two split rings that press into the body tube.", caption: "My camera module assembly in CAD. It bolts to the avionics sled and holds the lens at the tube wall (designed)." },
       { src: "images/l1-sled-rings.jpg", alt: "The printed avionics sled on a table, with round centering ends and the logger, barometer, IMU, and GPS boards mounted along it.", caption: "The avionics sled with its round centering ends." },
       { src: "images/l1-bulkhead.jpg", alt: "A black printed bulkhead with a center hole seated inside the end of the body tube.", caption: "Printed PETG bulkhead seated in the body tube." },
       { src: "images/l1-avionics-sled.jpg", alt: "The printed avionics sled held in one hand: a Feather RP2040 Adalogger with a microSD card, a BMP581 barometer, an MPU-6050 IMU, and a GPS module, linked by STEMMA QT cables.", caption: "The flight logger on its sled: RP2040 logger with microSD, barometer, IMU, and GPS." }
     ],
-    note: "I designed the nose cone, fins, centering rings, and avionics bay in SolidWorks. The bay took three versions. v1 was too thin to protect the electronics, and v2 was one piece, hard to print, and still too thin. Loaded with the electronics and standoffs, both broke when I dropped them at an angle. v3 is lighter and stays inside the body tube, so it never gets thrown out at ejection. The logger records to a microSD card. I may add an HC-12 radio for live telemetry, or keep it a pure data logger. Splitting at the coupler keeps the bay away from motor heat, and the charge only has to separate one joint instead of pushing off the nose cone. The tradeoff is a slightly more top-heavy rocket."
+    note: "I designed the nose cone, fins, centering rings, and avionics bay in SolidWorks. The bay took three versions. v1 was too thin to protect the electronics, and v2 was one piece, hard to print, and still too thin. Loaded with the electronics and standoffs, both broke when I dropped them at an angle. v3 is lighter and stays inside the body tube, so it never gets thrown out at ejection. The logger records to a microSD card, and I plan to fly it as a pure data logger with no radio. Splitting at the coupler keeps the bay away from motor heat, and the charge only has to separate one joint instead of pushing off the nose cone. The tradeoff is a slightly more top-heavy rocket. I also added an onboard camera: an ESP32-S3 board whose lens pokes through the tube wall. It runs on its own battery, 5 V boost converter, and MOSFET switch armed by a pull pin, so a camera fault can't take down the flight logger. The holder is four parts that each print flat, because supports damage my PEI plate. Calipers put the tube at 74.2 mm, not the 74.47 mm I had assumed, and printed ribs need a little interference, so I printed a 74.5 mm test ring and then went to 74.7 mm for the module. The camera now boots and joins Wi-Fi with its PSRAM turned off, and confirming the video stream is next."
   }
 ];
 

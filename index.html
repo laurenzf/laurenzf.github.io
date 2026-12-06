@@ -544,7 +544,7 @@ $("researchBody").innerHTML = head([RESEARCH.label, RESEARCH.title, RESEARCH.rol
    <div class="findings"><h3 class="mono">What I found</h3><ol>${RESEARCH.findings.map(f => `<li>${esc(f)}</li>`).join("")}</ol><p class="take silver">${esc(RESEARCH.conclusion)}</p></div>
    <div class="figs">${RESEARCH.figures.map((f, i) => zoomFig(Object.assign({ paper: true }, f), i === 0 ? "lead" : "")).join("")}</div>
    <p class="cite">${esc(RESEARCH.paperTitle)} Laurenz Felix, Irvine Hacker Fab, November 2026. The data in these figures comes from the industry and academic sources cited in the paper.</p>
-   ${(RESEARCH.also || []).length ? `<h3 class="mono sub-head">Also researching</h3><div class="cards">${RESEARCH.also.map(r => `<article class="card"><div><h3>${esc(r.title)}</h3><p class="meta">${esc(r.meta)}</p></div><span class="pill live">${esc(r.status)}</span><p>${esc(r.body)}</p></article>`).join("")}</div>` : ""}`;
+   ${(RESEARCH.also || []).length ? `<h3 class="mono sub-head">Also researching</h3><div class="cards">${RESEARCH.also.map(r => `<article class="card"><div><h3>${esc(r.title)}</h3><p class="meta">${esc(r.meta)}</p></div><span class="pill live">${esc(r.status)}</span><p>${esc(r.body)}</p>${r.slidesUrl ? `<p><a class="btn sm also-slides" hidden href="${esc(r.slidesUrl)}" target="_blank" rel="noopener">View my slides</a></p>` : ""}</article>`).join("")}</div>` : ""}`;
 
 /* The slides button appears only once the PDF has been uploaded. */
 (function () { const b = document.getElementById("slidesBtn"); if (!b || location.protocol === "file:") return;
@@ -1132,6 +1132,8 @@ lightbox.addEventListener("click", e => { if (e.target === lightbox) lightbox.cl
   else { visible = true; kick(); }
 })();
 
+/* Show "also" slide buttons only when the PDF exists */
+document.querySelectorAll(".also-slides").forEach(a => fetch(a.getAttribute("href"), { method: "HEAD" }).then(r => { if (r.ok) a.hidden = false; }).catch(() => {}));
 /* Open a case study straight from a link like .../#rover */
 if (FEATURED.some(p => "#" + p.id === location.hash)) openProject(location.hash.slice(1), true);
 </script>
