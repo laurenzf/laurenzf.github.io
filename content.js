@@ -24,9 +24,10 @@ const SITE = {
   headline: "Laurenz Felix",
   status: "Open to Summer 2027 internships",       // the small badge above your name; set to "" to hide it
   lede: "Chemical engineering, specializing in <b>energy and sustainability</b>, with a materials science minor. I build <b>rockets and spacecraft propulsion</b>, and I'm chasing a career in space.",
-  secondHeadline: "Chemistry first. Then hardware.",
-  secondLede: "I research the chemistry behind chipmaking, and I build <b>thrusters, rockets, and the rigs to test them</b>. The question I keep asking is what a part is made of and why.",
+  secondHeadline: "Working toward propulsion.",
+  secondLede: "Right now that means my <b>Level 1 rocket</b> with its own avionics and onboard camera, a <b>thrust bench</b> I built to test my EDF, and a <b>thrust vector controlled rocket</b> I'm designing.",
   now: "Finishing my Level 1 rocket and its onboard camera before the rescheduled cert launch in early 2027, working through the valve trade study for our CubeSat thruster, and getting my EDF wing ready for first flight.",
+  builtWith: "<b>How this site was made:</b> I built it with help from Claude, Anthropic's AI assistant. Claude wrote most of the site code and helped me edit the writing and make some of the charts and renders. The projects, measurements, photos, and decisions are mine, and every number is labeled so you can tell what was actually tested.",  // footer credit; set to "" to hide
   resumeUrl: "files/Laurenz_Felix_Resume.pdf",  // the PDF lives in the files folder
   showTeamDetails: false,                        // flip to true once the SEDS lead approves sharing trade study results
   game: true,                                    // the "Fly the rocket" game button (computers only); set false to remove it

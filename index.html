@@ -284,7 +284,17 @@ figcaption, .cite { font-size: 0.83rem; color: var(--muted); }
 .earth-static { width: 78%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 38% 34%, #b9f0c6 0%, #7cc98c 22%, #4f8fd8 48%, #2c5f9e 78%); box-shadow: 0 0 0 10px rgba(120,170,255,0.06); }
 .earth-box .tag { color: var(--muted); display: inline-flex; align-items: center; gap: 8px; }
 .earth-box .tag::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #ff6a5c; box-shadow: 0 0 0 3px rgba(255,106,92,0.2); }
-footer { border-top: 1px solid var(--line); padding-block: 28px 48px; color: var(--faint); font-size: 0.85rem; }
+footer { border-top: 1px solid var(--line); padding-block: 28px 96px; color: var(--faint); font-size: 0.85rem; }
+footer .colophon { flex-basis: 100%; max-width: 72ch; line-height: 1.6; margin-top: 6px; }
+footer .colophon b { color: var(--muted); font-weight: 500; }
+/* light polish: card hover, readable long cards, gentle scroll reveal */
+.card { transition: border-color .25s, transform .25s, box-shadow .25s; }
+.card:hover { border-color: var(--line-2); transform: translateY(-2px); box-shadow: 0 14px 40px -24px rgba(0,0,0,.9); }
+.card > p { line-height: 1.7; }
+.cards .card > p:not(.meta) { max-width: 78ch; }
+html.rv .reveal { opacity: 0; transform: translateY(14px); transition: opacity .7s ease, transform .7s ease; }
+html.rv .reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { html.rv .reveal { opacity: 1; transform: none; transition: none; } .card:hover { transform: none; } }
 footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
 
 /* ---------- Project viewer ---------- */
@@ -438,7 +448,7 @@ blockquote { margin: 0; padding-left: 18px; border-left: 2px solid #c9ccd2; font
   </div>
 </div>
 
-<footer><div class="wrap"><span id="footName"></span><span>Numbers on this page are labeled designed, simulated, estimated, tested, or planned. Moon map: NASA LRO.</span><a class="totop" href="#top">Back to top &uarr;</a></div></footer>
+<footer><div class="wrap"><span id="footName"></span><span>Numbers on this page are labeled designed, simulated, estimated, tested, or planned. Moon map: NASA LRO.</span><a class="totop" href="#top">Back to top &uarr;</a><p class="colophon" id="colophon"></p></div></footer>
 
 <dialog class="viewer" id="viewer" aria-labelledby="vTitle">
   <div class="vbar"><span class="mono" id="vLabel"></span><button class="x" type="button" data-close aria-label="Close case study">&times;</button></div>
@@ -492,6 +502,7 @@ function rocketSVG(uid) {
 $("navlist").innerHTML = NAV.map(([id, t]) => `<li><a href="#${id}">${esc(t)}</a></li>`).join("");
 $("navResume").href = SITE.resumeUrl;
 $("footName").textContent = SITE.name + " · Irvine, California";
+if (SITE.builtWith) $("colophon").innerHTML = SITE.builtWith; else $("colophon").remove();
 
 $("stepA").innerHTML = `${SITE.status ? `<span class="avail mono"><i></i>${esc(SITE.status)}</span>` : ""}
   <div class="idrow">${ABOUT.photo ? `<img class="hshot" src="${esc(ABOUT.photo)}" alt="" width="84" height="84">` : ""}<div><span class="mono eyebrow">${esc(SITE.eyebrow)}</span><h1 class="silver">${esc(SITE.headline)}</h1></div></div><p class="lede">${SITE.lede}</p>
@@ -661,6 +672,18 @@ $("lbZoom").addEventListener("click", () => { const s = $("lbStage"); s.classLis
 $("lbImg").addEventListener("click", () => $("lbZoom").click());
 lightbox.addEventListener("close", lock);
 lightbox.addEventListener("click", e => { if (e.target === lightbox) lightbox.close(); });
+
+/* Gentle fade-up as sections scroll in */
+(function () {
+  if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const els = [...document.querySelectorAll("main section h2, .card, .pcard, .fig, figure")].filter(e => e.getBoundingClientRect().top > innerHeight);
+  if (!els.length) return;
+  document.documentElement.classList.add("rv");
+  els.forEach(e => e.classList.add("reveal"));
+  const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } }), { rootMargin: "0px 0px -8% 0px" });
+  els.forEach(e => io.observe(e));
+  addEventListener("scroll", () => { if (innerHeight + scrollY >= document.documentElement.scrollHeight - 40) els.forEach(e => e.classList.add("in")); }, { passive: true });
+})();
 
 /* Nav highlight */
 (function () {
