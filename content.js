@@ -25,13 +25,13 @@ const SITE = {
   status: "Open to Summer 2027 internships",       // the small badge above your name; set to "" to hide it
   lede: "Chemical engineering, specializing in <b>energy and sustainability</b>, with a materials science minor. I build <b>rockets and spacecraft propulsion</b>, and I'm chasing a career in space.",
   secondHeadline: "Working toward propulsion.",
-  secondLede: "Right now that means my <b>Level 1 rocket</b> with its own avionics and onboard camera, a <b>thrust bench</b> I built to test my EDF, and a <b>thrust vector controlled rocket</b> I'm designing.",
-  now: "Finishing my Level 1 rocket and its onboard camera before the rescheduled cert launch in early 2027, working through the valve trade study for our CubeSat thruster, and getting my EDF wing ready for first flight.",
+  secondLede: "Right now that means the <b>cold-gas thruster</b> for our club's CubeSat, a <b>thrust bench</b> I am calibrating to measure an electric ducted fan, and my <b>Level 1 rocket</b> with its own avionics and onboard camera.",
+  now: "Calibrating my EDF thrust bench and learning Minitab to analyze it, working through the valve trade study for our CubeSat thruster, and finishing my Level 1 rocket for its cert launch, now planned for about February 2027.",
   builtWith: "<b>How this site was made:</b> I built it with help from Claude, Anthropic's AI assistant. Claude wrote most of the site code and helped me edit the writing and make some of the charts and renders. The projects, measurements, photos, and decisions are mine, and every number is labeled so you can tell what was actually tested.",  // footer credit; set to "" to hide
   resumeUrl: "files/Laurenz_Felix_Resume.pdf",  // the PDF lives in the files folder
   showTeamDetails: false,                        // flip to true once the SEDS lead approves sharing trade study results
   game: true,                                    // the "Fly the rocket" game button (computers only); set false to remove it
-  showPlaceholders: true,                        // empty photo and drawing slots; set false to hide them
+  showPlaceholders: false,                       // empty photo and drawing slots; set false to hide them
   earthMap: "images/earth-cute.png",            // the stylized Earth at the bottom
   moonMap: "images/moon-2k.jpg",                 // NASA LRO color map (public domain)
   moonMapSmall: "images/moon-1k.jpg",            // lighter copy for phones
@@ -40,7 +40,7 @@ const SITE = {
 
 /* Section headings: [small label, big heading, optional line under it] */
 const SECTIONS = {
-  projects: ["Projects", "Hardware I have designed, built, and tested", "Four case studies, then smaller builds. Open one for the full story, photos, and drawings. Every number says whether it was designed, simulated, estimated, or tested."],
+  projects: ["Projects", "Hardware I have designed, built, and tested", "Three case studies, then smaller builds. Open one for the full story, photos, and drawings. Every number says whether it was designed, simulated, estimated, or tested."],
   more: ["More builds"],
   about: ["About", "It started with a book fair"],
   skills: ["Skills", "Tools I can talk through in an interview"],
@@ -55,10 +55,10 @@ const RESEARCH = {
   label: "Research",
   title: "Why chipmaking still depends on forever chemicals",
   role: "Irvine Hacker Fab · Semiconductor Fabrication Research Intern · Oct 2026 to present",
-  status: "Paper complete · Presented Nov 23, 2026",
+  status: "Literature review complete · Presented Nov 23, 2026",
   slidesUrl: "files/Felix_PFAS_Slides.pdf",   // export your slides as PDF with this name into files/; the button shows up once the file is there
   photo: { src: "images/pfas-presenting.jpg", alt: "Laurenz presenting at the Irvine Hacker Fab showcase, holding a microphone next to the projector screen.", caption: "Presenting at the Hacker Fab showcase." },
-  paperUrl: "files/Felix_PFAS_Photoresists_Paper.pdf",
+  paperUrl: "files/Felix_PFAS_Literature_Review.pdf",
   paperTitle: "Forever Chemicals in Chipmaking: Can Green Chemistry Replace PFAS in Photoresists?",
   body: [
     "I am one of 20 students in a one-quarter semiconductor fabrication internship led by a UCI professor. We learn the fab process, pick a topic, and research it ourselves.",
@@ -75,13 +75,13 @@ const RESEARCH = {
   ],
   conclusion: "My take: phase PFAS out of resists gradually, starting with anti-reflective coatings, and swap acid generators one resist type at a time once a replacement is shown to be safer, not just PFAS-free.",
   facts: [
-    ["Paper", "11 pages, 13 sources, 6 original figures"],
+    ["Literature review", "11 pages, 13 sources, 6 original figures"],
     ["Presentation", "A 3-minute talk plus Q&A on Nov 23, 2026, to industry professionals, UCI faculty, the Hacker Fab cohort, and the other Hacker Fab teams."],
     ["Method", "Literature review using four of the 12 Principles of Green Chemistry: prevention, safer chemicals, catalysis, and design for degradation."]
   ],
   also: [
-    { title: "Nuclear thermal rockets vs. chemical rockets", meta: "CBE 176 group presentation · Team of 5 · UC Irvine · Fall 2026", status: "My slides done · Due Dec 9, 2026",
-      body: "Our group covered how a nuclear thermal rocket works and how it compares with a chemical rocket. My section was the state of the art, backed by data from peer-reviewed papers and NASA reports. Nuclear roughly doubles specific impulse (about 900 s vs 452 s for the RS-25) but has around 1/20 the thrust-to-weight, so it fits long burns in space, not launch. The real bottleneck is materials: hot hydrogen erodes and cracks the fuel, so Isp is capped by how hot the fuel can survive. I compared graphite composite, cermet, and TRISO fuels, traced the Rover/NERVA ground tests through DARPA's DRACO program (canceled in 2025), and closed on nuclear electric propulsion as the likely next step.",
+    { title: "Nuclear thermal rockets vs. chemical rockets", meta: "Team literature review for a UC Irvine course · Team of 5 · Fall 2026", status: "My section complete · Fall 2026",
+      body: "A five-person literature review, presented as a slide deck. Our group covered how a nuclear thermal rocket works and how it compares with a chemical rocket. My section was the state of the art, backed by data from peer-reviewed papers and NASA reports. Nuclear roughly doubles specific impulse (about 900 s vs 452 s for the RS-25) but has around 1/20 the thrust-to-weight, so it fits long burns in space, not launch. The real bottleneck is materials: hot hydrogen erodes and cracks the fuel, so Isp is capped by how hot the fuel can survive. I compared graphite composite, cermet, and TRISO fuels, traced the Rover/NERVA ground tests through DARPA's DRACO program (canceled in 2025), and closed on nuclear electric propulsion as the likely next step.",
       slidesUrl: "files/Felix_NTR_Slides.pdf" }
   ],
   figures: [
@@ -93,67 +93,6 @@ const RESEARCH = {
 
 const FEATURED = [
   {
-    id: "edf", short: "EDF flying wing",
-    title: "EDF flying wing and thrust bench",
-    meta: "Personal project · Oct 2026 to present",
-    status: "Bench-tested, preparing for first flight", done: false,
-    cover: "images/edf-stand.jpg",   // the photo on the project card; leave out to use the first image
-    summary: "I am converting a 3D-printed GASB ONE flying wing from a propeller to a 50 mm electric ducted fan. Before flying it, I built a thrust bench to measure what the fan actually makes.",
-    stats: [
-      ["498 g", "Static thrust at full throttle", "tested"],
-      ["300 W", "Electrical power at full throttle (30 A, 10.0 V)", "tested"],
-      ["2.0 g/W", "Best efficiency, at 75% throttle", "tested"],
-      ["0.94", "Thrust to weight at full throttle, 528 g plane", "estimated"]
-    ],
-    blocks: [
-      { h: "The thrust bench", list: [
-        "A 5 kg load cell read by an HX711 and an Arduino Nano, calibrated against a known weight.",
-        "An inline watt meter between the 3S LiPo and the ESC for voltage, current, and power.",
-        "I calibrated the ESC first, then stepped the throttle through 25, 50, 75, and 100%.",
-        "The bench firmware only arms at zero throttle, ramps up over 2 seconds, and cuts power if the laptop link drops for 300 ms.",
-        "The printed stand is on v4. Earlier versions struggled to hold the load cell and had the wrong hole sizes for mounting it to the base."
-      ]},
-      { h: "What the data says", list: [
-        "Measured thrust: 69 g at 25%, 195 g at 50%, 412 g at 75%, and 498 g at 100%.",
-        "Full throttle gave about 65% of the 770 g the fan maker lists, while drawing 30 A and sagging the battery to 10.0 V.",
-        "75% throttle was the most efficient point. Going to 100% added about 90 g for about 100 more watts.",
-        "Thrust is a little under the plane's weight at full throttle, which is normal for a flying wing that gets its lift from the wing, not the fan."
-      ]},
-      { h: "Design changes", list: [
-        "The nacelle now slides onto rails and locks with an M3 screw, so I can swap it later without it being stuck to the firewall.",
-        "Test nacelles are printed in PETG while I settle the design. The flight version will be PA-CF for heat resistance, which my printer's AMS HT can run.",
-        "The airframe is PETG with carbon fiber spars.",
-        "The flight electronics are moving onto a soldered perfboard: the Nano, headers that take STEMMA cables, and a power rail.",
-        "My L1 rocket's data logger is taking some of the sensors, so the plane gets its own separate sensor bay that plugs in with STEMMA cables. The same IMU and barometer setup carries over to my TVC rocket."
-      ]},
-      { h: "Ground station", list: [
-        "An HC-12 radio on a 3 x 7 cm perfboard that plugs into my laptop through a USB serial adapter. The plan is to fly the plane from an Xbox controller over this link.",
-        "Built, and housed in a two-piece PLA case I designed around the measured board, with a USB slot and a window over the antenna.",
-        "Bench radio test: 10 of 10 packets made it through in both directions. The plane's firmware cuts the throttle if it loses the radio link for 500 ms (the thrust bench has its own 300 ms cutoff on the USB link).",
-        "I also laid out the flight board as a 72 x 40 mm two-layer PCB in KiCad with the same pinout, so the firmware won't change. It passes DRC and isn't ordered yet."
-      ]},
-      { h: "Learning the Arduino IDE", p: "This project is where I am getting good at the Arduino IDE: reading the HX711 directly, driving the ESC with servo pulses, writing a serial protocol to a Python script on my laptop, and building in failsafes. I wrote the code with AI assistance and test every piece on the bench." },
-      { h: "Next", list: [
-        "Finish the perfboard and the sensor bay.",
-        "Range test the radio link, then add a live camera feed on the plane.",
-        "First flight. The same 50 mm fan and bench are also step 1 of my thrust vector control rocket."
-      ]}
-    ],
-    slots: [],
-    images: [
-      { video: "files/edf-static-fire.mp4", poster: "images/edf-static-fire-poster.jpg", caption: "Static fire on the bench, with the watt meter in frame." },
-      { src: "images/edf-thrust-data.png", paper: true, alt: "Six charts from the static thrust test: full timeline, each throttle step overlaid, thrust versus throttle, thrust versus power, efficiency, current and voltage, and vibration at each step.", caption: "Full test results, measured on my bench, Nov 28, 2026." },
-      { src: "images/edf-stand.jpg", alt: "The black 50 mm ducted fan mounted on a 3D-printed stand that presses on a silver 5 kg load cell.", caption: "The fan on the v4 thrust stand, pushing on the 5 kg load cell." },
-      { src: "images/edf-loadcell.jpg", alt: "The empty printed stand with the load cell wired to an HX711 board and an Arduino Nano on a breadboard.", caption: "Load cell, HX711, and Nano before the fan went on." },
-      { src: "images/edf-bench-wiring.png", paper: true, alt: "Wiring diagram: load cell to HX711 to Arduino Nano, Nano to ESC signal, 3S LiPo through a watt meter to the ESC, ESC to the fan.", caption: "Bench wiring." },
-      { src: "images/edf-slide-rail.jpg", alt: "The fan nacelle held above the thrust stand, showing the printed rail that slides into the stand's mount.", caption: "The slide-on rail. The nacelle slides in and locks with an M3 screw." },
-      { src: "images/edf-mount-versions.jpg", alt: "Two black printed nacelle cradles side by side, each with a motor mounting face, showing changes between versions.", caption: "Two versions of the nacelle cradle. I adjusted the design after each fit check." },
-      { src: "images/edf-nacelle.jpg", alt: "The black printed flying wing seen from behind, showing the round slide-on nacelle mount at the center.", caption: "The slide-on nacelle mount on the wing." },
-      { src: "images/edf-flight-board.png", paper: true, alt: "Layout plan for a 5 by 7 cm perfboard: Arduino Nano, HC-12 radio, a voltage divider, a STEMMA QT header, and servo and ESC headers.", caption: "Planned perfboard layout for the flight electronics (v2)." }
-    ],
-    drawings: []
-  },
-  {
     id: "thruster", short: "CubeSat thruster",
     title: "Cold-gas thruster for a 12U CubeSat",
     meta: "Drag Sail Deorbit CubeSat · SEDS UCI · Propulsion Engineer · Oct 2026 to present",
@@ -162,7 +101,7 @@ const FEATURED = [
     stats: [
       ["0.30 mm", "Sapphire jewel orifice as the nozzle throat", "designed"],
       ["0.84", "Discharge coefficient I backed out of the vendor's flow chart", "estimated"],
-      ["~71 s", "Ideal vacuum Isp with cold N2 (-15 C) at an expansion ratio of 100", "designed"],
+      ["71 to 72 s", "Ideal vacuum Isp, N2 at -15 C, expansion ratio 100 (76 to 77 s at 293 K)", "designed"],
       ["~48 mN", "Ground thrust per thruster at 90 psig, from the flow chart", "estimated"]
     ],
     blocks: [
@@ -175,7 +114,7 @@ const FEATURED = [
         "The throat is a sapphire jewel orifice: sharp-edged, cheap, and sold with a published flow chart.",
         "My first sizing assumed a perfect orifice. A sharp-edged hole only passes about 85% of the ideal flow, so I backed the real discharge coefficient (0.84) out of the vendor's air chart and resized. That made the hole about 8% bigger.",
         "The vendor's fittings are brass and rated to 100 psig, so ground tests have to stay at or below 90 psig. Flight would need the jewel pressed into a custom stainless body.",
-        "I also checked a teammate's sizing script against my own calculations. The results matched, and I flagged a few assumptions in it, like a gas temperature that was too warm for flight."
+        "A teammate wrote the team's Python isentropic sizing model, which covers thrust levels from 50 mN to 1 N. I used it for sizing and checked it against my own hand calculations. The results matched, and I flagged a few assumptions in it, like a gas temperature that was too warm for flight."
       ]},
       { h: "One jewel, two nozzles", list: [
         "Ground version: the jewel with a short straight bore after it, because a long expanding nozzle at sea level would make the flow separate.",
@@ -184,7 +123,7 @@ const FEATURED = [
         "I generated the geometry from a script with Claude's help, so changing one number rebuilds every part."
       ]},
       { h: "Learning flow simulation", p: "Before the design settled, I set up my first SolidWorks Flow Simulation study on an early 75 mN conical nozzle: nitrogen in, Mach contours through the throat and out the exit. It taught me how to set up boundary conditions, goals, and the mesh around a tiny throat. I treat it as practice, not a validated result." },
-      { h: "Choosing the expansion ratio", p: "Going from an expansion ratio of 50 to 100 only buys about 1.3 s of Isp. Cold nitrogen also cools so much through the nozzle that, on paper, it crosses its condensation line around a ratio of 14. So bigger is not automatically better, and the cone vs bell and 50 vs 100 choice is still open." },
+      { h: "Choosing the expansion ratio", p: "Going from an expansion ratio of 50 to 100 only buys about 1.3 s of ideal Isp. Cold nitrogen also cools so much through the nozzle that, on paper, it crosses its condensation line around a ratio of 14. So bigger is not automatically better, and the cone vs bell and 50 vs 100 choice is still open." },
       { h: "The materials question", p: "The hardest tradeoff so far is the valve seal. One seal material holds much higher pressure but only works over a narrow temperature range. The other handles more heat at a lower pressure rating. Which one wins depends on the feed pressure the team settles on. For bench testing I'd use a cheap off-the-shelf valve, and the flight valve stays open until we can get one with flight heritage or qualify one ourselves." },
       { h: "Still open", p: "Flight chamber pressure, the flight valve, and the final nozzle shape are still being decided with the team. Nothing has been ordered or tested yet, so every number here is a calculation, not a measurement." }
     ],
@@ -206,39 +145,46 @@ const FEATURED = [
     drawings: []
   },
   {
-    id: "tvc", short: "TVC rocket",
-    title: "Thrust vector control rocket",
-    meta: "Personal project · Jun 2026 to present",
-    status: "In design · Gimbal survey done", done: false,
-    summary: "A rocket that steers by gimbaling its motor. The goal is self-leveling first, then self-landing. Nothing is built yet. So far I have simulations, the avionics parts on hand, and a survey of 12 published gimbal designs.",
+    id: "edf", short: "EDF thrust bench",
+    title: "EDF thrust bench",
+    meta: "Personal project · Fall 2026 to present",
+    status: "In progress · Calibration and MSA underway", done: false,
+    cover: "images/edf-stand.jpg",   // the photo on the project card; leave out to use the first image
+    summary: "A static thrust bench for a 50 mm electric ducted fan: a load cell and HX711 read by an Arduino Nano, logging to a Python script on my laptop. I am redoing the calibration properly and running a measurement system analysis before I publish any thrust numbers.",
     stats: [
-      ["Estes F15", "Motor the design is sized around", "designed"],
-      ["2-axis", "Servo gimbal with metal-gear servos", "planned"],
-      ["679 g", "Simulated liftoff mass with avionics and battery, over my 595 g limit", "simulated"],
-      ["Step 1", "Static-fire rig with a 50 mm fan as a reusable stand-in thruster", "planned"]
+      ["50 mm", "Electric ducted fan, 4900 KV, on a 40 A ESC and a 3S 2200 mAh LiPo", null],
+      ["5 kg", "Load cell, read by an HX711 and an Arduino Nano", null],
+      ["300 ms", "Laptop link-loss cutoff in the bench firmware, after a 2 s throttle ramp", "designed"],
+      ["v4", "Printed thrust stand, after three earlier versions", null]
     ],
     blocks: [
-      { h: "The plan", list: [
-        "Build a static-fire gimbal rig first, using a 50 mm electric ducted fan in place of a rocket motor so I can test the gimbal again and again.",
-        "Fly thrust vector control on an Estes F15, starting with a rocket that holds itself level.",
-        "Work toward a rocket that lands itself.",
-        "Cut mass. My OpenRocket model comes out at 679 g with the avionics and battery, so the design is still over its 595 g liftoff limit."
+      { h: "The bench", list: [
+        "A 5 kg load cell read by an HX711 on an Arduino Nano. A Python script on my laptop sends throttle commands and logs the readings.",
+        "An inline watt meter between the 3S LiPo and the ESC for voltage, current, and power.",
+        "The bench firmware only arms at zero throttle, ramps up over 2 seconds, and cuts power if the laptop link drops for 300 ms.",
+        "The printed stand is on v4. Earlier versions struggled to hold the load cell and had the wrong hole sizes for mounting it to the base.",
+        "The 50 mm fan came off my EDF flying wing, which is shelved for now."
       ]},
-      { h: "Gimbal design survey", p: "Before starting CAD, I surveyed 12 published TVC gimbal designs, from hobby mounts to a SEDS UCSD liquid-engine gimbal, and judged each one against my build: an Estes F15 with a 25.26 N peak, a 595 g liftoff limit, MG90S servos, and a 74 mm airframe. Every number in the survey links back to its source, and my comments on fit are opinions, not test results." },
-      { h: "What the survey showed", list: [
-        "Range settles around ±5° per axis. Past that, you gain very little, since 5° still keeps 99.62% of the thrust pointing up.",
-        "The ring geometry is solved. Designs fail at the pivots and in calibration, and one flight-tested builder named calibration as a main cause of failure.",
-        "None of the sources I read report a measured mount or servo temperature during a burn. That is the gap my thermal study would fill.",
-        "My current plan: start from the free K-9 STEP model, keep the servos high and away from the motor, build a centering jig, and bench-test with high-speed video. This is a recommendation, not a final decision."
+      { h: "Why there are no thrust numbers yet", p: "My first powered run worked, but the zero drifted between throttle steps and I had calibrated against a weight whose mass I had not checked. I decided not to trust those numbers and started the calibration over. Thrust numbers go on this page once the measurement system passes." },
+      { h: "Calibration and MSA (in progress)", list: [
+        "Printed calibration fixtures: a pulley bracket that clamps to the table edge, a hanger for the calibration masses, and an inlet guard for the fan. The fixtures were modeled with Claude's help.",
+        "Calibrating with a known mass set, loading up and back down to check linearity and hysteresis.",
+        "Planning a measurement system analysis (repeatability, linearity, and gage R&R) before any powered test is used.",
+        "Learning Minitab to run the analysis (in training)."
       ]},
-      { h: "The materials angle", p: "The gimbal mount sits right next to the exhaust, so I am planning a thermal and materials study of it: a slug calorimeter, material coupons, exhaust modeling in RocketCEA, and heat shielding for the mount. No results yet." },
-      { h: "Why this project", quote: "I just think making things fly is cool. I love drones and planes, and rockets are the next step. It is a little harder than a Level 1 certification, and I want to recreate something close to the frontier of today, something we would not have imagined 20 years ago." }
+      { h: "Learning the Arduino IDE", p: "This project is where I am getting good at the Arduino IDE: reading the HX711 directly, driving the ESC with servo pulses, writing a serial protocol to a Python script on my laptop, and building in failsafes. I wrote the code with AI assistance and test every piece on the bench." },
+      { h: "Next", list: [
+        "Finish the calibration and the gage study.",
+        "Repeat throttle sweeps while logging voltage and current, then run a small designed experiment in Minitab.",
+        "Write the whole thing up as a process engineering case study."
+      ]}
     ],
-    links: [["Gimbal design survey (PDF)", "files/TVC_Gimbal_Design_Survey.pdf"], ["Project repo on GitHub", "https://github.com/laurenzf/self-leveling-rocket"]],
-    slots: ["Gimbal CAD", "Video coming soon"],
-    cover: "images/tvc-concept.png",
+    slots: [],
     images: [
-      { src: "images/tvc-concept.png", paper: true, credit: "Concept illustration", alt: "Line drawing of a generic two-axis ring gimbal: a motor tube inside an inner and outer ring, each ring driven by a servo and pushrod, with the thrust angled about 5 degrees.", caption: "Concept illustration of a generic 2-axis ring gimbal, to show the idea. Not my final design." }
+      { video: "files/edf-static-fire.mp4", poster: "images/edf-static-fire-poster.jpg", caption: "First powered run on the bench, with the watt meter in frame." },
+      { src: "images/edf-stand.jpg", alt: "The black 50 mm ducted fan mounted on a 3D-printed stand that presses on a silver 5 kg load cell.", caption: "The fan on the v4 thrust stand, pushing on the 5 kg load cell." },
+      { src: "images/edf-loadcell.jpg", alt: "The empty printed stand with the load cell wired to an HX711 board and an Arduino Nano on a breadboard.", caption: "Load cell, HX711, and Nano before the fan went on." },
+      { src: "images/edf-bench-wiring.png", paper: true, alt: "Wiring diagram: load cell to HX711 to Arduino Nano, Nano to ESC signal, 3S LiPo through a watt meter to the ESC, ESC to the fan.", caption: "Bench wiring." }
     ],
     drawings: []
   },
@@ -269,7 +215,7 @@ const FEATURED = [
       { h: "What went wrong", p: "Late in the build, the water system leaked from almost every joint, and the water shorted the electrical team's PCB. We had spares, but the leak had to be fixed first. I sealed every tube joint with silicone and sanded the printed nozzle smooth so drops stopped clinging to the tip and dripping. We added a drip tray under the nozzle, covered the PCB, and rerouted the water lines away from the electronics so it couldn't short again. Our plastic-gear servos also burned out, so we upgraded to metal-gear servos and I redesigned their housings in CAD. After a lot of testing, the rover ran clean at competition." },
       { h: "What I would do differently", p: "Take on more of the CAD myself, refine the gimbal further, and add a way to change the stream so one nozzle can do more than shoot straight." }
     ],
-    slots: ["Gimbal and nozzle CAD", "Servo housing, before and after"],
+    slots: [],
     images: [
       { src: "images/rover-final.jpg", alt: "The finished rover on a chair: a white PVC frame on four wheels with a gray printed water tank, a clear tube, and a two-axis nozzle gimbal on top.", caption: "The finished rover. PVC frame, printed tank and gimbal." },
       { src: "images/rover-poster.jpg", alt: "Laurenz standing next to the rover and the Rovercooked project poster on an easel.", caption: "With the rover and our poster at the project showcase." },
@@ -283,7 +229,7 @@ const CARDS = [
   {
     title: "Level 1 high-power rocket",
     meta: "Zotckets at UCI · Sep 2026 to present",
-    status: "Cert launch moved to Jan or Feb 2027 after rain canceled December",
+    status: "Cert launch about Feb 2027",
     summary: "My certification rocket, designed for maximum apogee. I picked a Von Karman nose cone because it is the most efficient shape, it looks beautiful, and it simulated best.",
     spec: [
       ["Apogee", "904 m at 12.4 s", "simulated"],
@@ -313,6 +259,48 @@ const CARDS = [
       { src: "images/l1-avionics-sled.jpg", alt: "The printed avionics sled held in one hand: a Feather RP2040 Adalogger with a microSD card, a BMP581 barometer, an MPU-6050 IMU, and a GPS module, linked by STEMMA QT cables.", caption: "The flight logger on its sled: RP2040 logger with microSD, barometer, IMU, and GPS." }
     ],
     note: "I designed the nose cone, fins, centering rings, and avionics bay in SolidWorks. The nose cone is modeled from the Von Karman equation and printed in PETG. The fins and centering rings are laser-cut plywood, epoxied into the airframe. The bay took three versions. v1 was too thin to protect the electronics, and v2 was one piece, hard to print, and still too thin. Loaded with the electronics and standoffs, both broke when I dropped them at an angle. v3 is lighter and stays inside the body tube, so it never gets thrown out at ejection. The logger records to a microSD card, and I plan to fly it as a pure data logger with no radio. Splitting at the coupler keeps the bay away from motor heat, and the charge only has to separate one joint instead of pushing off the nose cone. The tradeoff is a slightly more top-heavy rocket. I also added an onboard camera: an ESP32-S3 board whose lens pokes through the tube wall. It runs on its own battery, 5 V boost converter, and MOSFET switch armed by a pull pin, so a camera fault can't take down the flight logger. The holder is four parts that each print flat, because supports damage my PEI plate. Calipers put the tube at 74.2 mm, not the 74.47 mm I had assumed, and printed ribs need a little interference, so I printed a 74.5 mm test ring and then went to 74.7 mm for the module. The camera module is the rocket's second bay, separate from the avionics bay. The camera now boots and joins Wi-Fi with its PSRAM turned off, and confirming the video stream is next."
+  },
+  {
+    title: "Thrust vector control rocket",
+    meta: "Personal project · Jun 2026 to present",
+    status: "Design only · Gimbal survey done",
+    summary: "A rocket that steers by gimbaling its motor. The goal is self-leveling first, then self-landing. Nothing is built yet. So far I have an OpenRocket model, the avionics parts on hand, and a survey of 12 published gimbal designs.",
+    images: [
+      { src: "images/tvc-concept.png", paper: true, alt: "Line drawing of a generic two-axis ring gimbal: a motor tube inside an inner and outer ring, each ring driven by a servo and pushrod, with the thrust angled about 5 degrees.", caption: "Concept illustration of a generic 2-axis ring gimbal, to show the idea. Not my design." }
+    ],
+    spec: [
+      ["Motor", "Estes F15, 25.26 N peak", "designed"],
+      ["Gimbal", "2-axis, MG90S metal-gear servos", "planned"],
+      ["Liftoff mass", "679 g with avionics and battery, over my 595 g limit", "simulated"],
+      ["Gimbal range", "About ±5° per axis keeps 99.62% of thrust pointing up", "designed"],
+      ["Survey", "12 published gimbal designs, every number sourced", null],
+      ["Step 1", "Static-fire gimbal rig with the 50 mm fan as a reusable stand-in", "planned"]
+    ],
+    note: "Before starting CAD, I surveyed 12 published TVC gimbal designs, from hobby mounts to a SEDS UCSD liquid-engine gimbal, and judged each one against my build. The ring geometry is solved. Designs fail at the pivots and in calibration, and none of the sources report a measured mount or servo temperature during a burn, which is the gap a thermal and materials study of the mount would fill. My current plan is to start from the free K-9 STEP model, keep the servos high and away from the motor, and build a centering jig. That is a recommendation, not a final decision. The design is still over its mass limit, so cutting mass comes first.",
+    links: [["Gimbal design survey (PDF)", "files/TVC_Gimbal_Design_Survey.pdf"], ["Project repo on GitHub", "https://github.com/laurenzf/self-leveling-rocket"]]
+  },
+  {
+    title: "EDF flying wing",
+    meta: "Personal project · Oct to Dec 2026",
+    status: "Shelved, not flown",
+    summary: "A 3D-printed GASB ONE flying wing I converted from a propeller to a 50 mm electric ducted fan, with its own ground station. I shelved it before first flight to put the time into the thrust bench, which now uses the wing's fan.",
+    images: [
+      { src: "images/edf-flight-board.png", paper: true, alt: "Layout plan for a 5 by 7 cm perfboard: Arduino Nano, HC-12 radio, a voltage divider, a STEMMA QT header, and servo and ESC headers.", caption: "Planned perfboard layout for the flight electronics (v2)." },
+      { src: "images/edf-nacelle.jpg", alt: "The black printed flying wing seen from behind, showing the round slide-on nacelle mount at the center.", caption: "The slide-on nacelle mount on the wing." },
+      { src: "images/edf-slide-rail.jpg", alt: "The fan nacelle held above the thrust stand, showing the printed rail that slides into the stand's mount.", caption: "The nacelle slides onto a rail and locks with an M3 screw." },
+      { src: "images/edf-mount-versions.jpg", alt: "Two black printed nacelle cradles side by side, each with a motor mounting face, showing changes between versions.", caption: "Two versions of the nacelle cradle, adjusted after each fit check." }
+    ],
+    spec: [
+      ["Airframe", "Printed PETG with carbon fiber spars", null],
+      ["Nacelle", "Slide-on rail, locks with an M3 screw", "designed"],
+      ["Nacelle material", "PETG test prints, PA-CF for flight", "designed"],
+      ["Ground station", "HC-12 radio on a 3 x 7 cm perfboard, in a printed case", null],
+      ["Radio test", "10 of 10 packets both ways on the bench", "tested"],
+      ["Radio failsafe", "Throttle cut after 500 ms without signal", "designed"],
+      ["Flight PCB", "72 x 40 mm, two layers, passes DRC, not ordered", "designed"],
+      ["First flight", "Not flown", null]
+    ],
+    note: "The ground station is an HC-12 radio that plugs into my laptop through a USB serial adapter, housed in a two-piece PLA case I designed around the measured board. The flight electronics were moving onto a soldered perfboard with the Nano, STEMMA headers, and a power rail, and I laid out the same pinout as a two-layer PCB in KiCad so the firmware would not change. I shelved the plane to focus on the bench, and the fan, ESC, and battery carried over."
   }
 ];
 
@@ -344,37 +332,29 @@ CARDS.push({
 const ABOUT = {
   photo: "images/headshot.jpg",
   photoAlt: "Laurenz Felix smiling, wearing glasses, a white shirt, and a black tie",
-  id: ["B.S. Chemical Engineering, Energy and Sustainability", "Minor in Materials Science and Engineering", "UC Irvine, expected June 2028"],
+  id: ["B.S. Chemical Engineering, Energy and Sustainability", "Minor in Materials Science and Engineering", "UC Irvine, expected June 2028", "U.S. citizen"],
   body: [
-    "In third grade I picked up an astronomy encyclopedia at my school's book fair. It was full of cool pictures and ideas, and I read the whole thing. That is where space started for me.",
-    "I just did not know how to turn it into a career. My parents never really guided me through school, so I figured things out my own way, by trying everything. I did not even know what honors classes were. I did not have a lot growing up, so I tinkered with whatever I could, opening up toys and electronics to see how they worked. In middle school I joined the robotics team so I could actually build things. In high school I joined band and ended up on the drumline, which I never expected. I loved chemistry, took three years of biology instead of physics, and came into college thinking I was headed into medicine.",
-    "Then it clicked that engineering was how I could work on space. I had not taken the classes to get into aerospace, so for a while I set that dream aside and moved into chemical engineering, specializing in energy and sustainability. Eventually I realized my major did not have to decide where I end up. I do not need to be in aerospace or mechanical engineering to work in the space industry, and chemical engineering gives me a different angle on hardware: what a part is made of, how it handles heat, and how it gets made. I am a first-generation Filipino-American from Sacramento, and most of my projects are built on my own time and budget, each one feeding into the next. At home I set up a garage maker space with 3D printers, a sewing machine, and a full set of hand and power tools, so I can build whatever I am thinking about.",
-    "None of that path was planned, but all of it got me here, and it made me self-driven. I have not gotten into every project team I applied to, and I have not always fit the usual mold for my major. I am still going after this.",
-    "In five years I want to be working on rockets, or anything that goes to space.",
-    "Outside of engineering I make videos. One of my personal projects passed a million views."
+    "In third grade I picked up an astronomy encyclopedia at my school's book fair and read the whole thing. That is where space started for me.",
+    "I just did not know how to turn it into a career. I am a first-generation Filipino-American from Sacramento, and I figured school out my own way. I tinkered with whatever I could, joined the robotics team in middle school, ended up on the drumline in high school, and came into college thinking I was headed into medicine.",
+    "Then it clicked that engineering was how I could work on space. I chose chemical engineering, specializing in energy and sustainability, with a materials science minor. It gives me a different angle on hardware: what a part is made of, how it handles heat, and how it gets made. Most of my projects are built on my own time and budget, in a garage maker space I set up with 3D printers and a full set of tools.",
+    "In five years I want to be working on rockets, or anything that goes to space. Outside of engineering I make videos, and one of my personal projects passed a million views."
   ],
   links: [["Watch one of my videos", "https://youtu.be/hvHscqjvV-I"]],
-  galleryTitle: "Then and now",
+  galleryTitle: "Where I build",
   gallery: [
     { src: "images/maker-space.jpg", alt: "A corner of a garage set up as a workshop: a desk with two laptops, a Bambu Lab 3D printer on a workbench, a cutting mat, pegboard, shelves, and a sewing machine on the top shelf.", caption: "My garage maker space: the pegboard and power tools, my desk, and the 3D printers." },
-    { src: "images/workbench.jpg", alt: "My roommate's electronics bench: a Rigol oscilloscope, a Hakko soldering station, a hot air rework station, flux, and a perfboard held in a helping-hands clamp on a blue mat.", caption: "My roommate's electronics bench. He studies electrical engineering, and I use it to test and solder my avionics." },
-    { src: "images/kid-stool.jpg", alt: "Laurenz as a toddler in a red and navy striped sweater, sitting on a blue and white ceramic stool.", caption: "Me as a kid at the airport." },
-    { src: "images/kid-juice.jpg", alt: "Laurenz as a toddler in the same striped sweater, drinking from a juice box.", caption: "Same airport trip." }
+    { src: "images/workbench.jpg", alt: "My roommate's electronics bench: a Rigol oscilloscope, a Hakko soldering station, a hot air rework station, flux, and a perfboard held in a helping-hands clamp on a blue mat.", caption: "My roommate's electronics bench. He studies electrical engineering, and I use it to test and solder my avionics." }
   ],
-  quotesTitle: "Three lines I keep coming back to",
-  quotes: [
-    ["You miss 100% of the shots you don't take.", "Wayne Gretzky"],
-    ["Never give up on your dreams.", ""],
-    ["Choose to be kind.", ""]
-  ]
+  quotes: []   // the quotes block was removed; add ["quote", "who said it"] items here to bring it back
 };
 
 const SKILLS = [
-  ["CAD and analysis", "SolidWorks and SolidWorks Flow Simulation, Fusion 360, OpenRocket, GD&T, Excel"],
-  ["Programming", "Arduino IDE (C++ firmware for sensors, ESCs, servos, and serial links), Python, MATLAB"],
+  ["CAD and analysis", "SolidWorks and SolidWorks Flow Simulation, OpenRocket, GD&T, Excel, Fusion 360 (basic), Minitab (in training)"],
+  ["Programming", "Arduino IDE (C++ firmware for sensors, ESCs, servos, and serial links), Python, MATLAB (basic)"],
   ["Hardware", "Arduino and Adafruit Feather boards, I2C and STEMMA QT sensors, soldering, breadboarding, multimeter debugging, 3D printing in PETG and PA-CF, shop tools"],
-  ["Engineering process", "Trade studies, requirements writing, material selection, technical writing, literature review, lab safety"],
+  ["Engineering process", "Trade studies, requirements writing, material selection, load cell calibration, technical writing, literature review, lab safety"],
   ["Coursework", "General and organic chemistry with labs, physics, multivariable calculus"],
+  ["Languages", "English, Japanese (Seal of Biliteracy)"],
   ["Also", "Video and photo editing (DaVinci Resolve), Canva, Google Workspace"]
 ];
 
@@ -390,8 +370,8 @@ const LEADERSHIP = [
 ];
 
 const CONTACT = {
-  line: "I am looking for a Summer 2027 internship in aerospace, propulsion, materials, or semiconductors. Email is the best way to reach me.",
-  emails: [["School", "laurenzf@uci.edu"], ["Personal", "lrnzf05@gmail.com"]],
+  line: "I am looking for a Summer 2027 internship in aerospace, propulsion, materials, or semiconductors. I am a U.S. citizen. Email is the best way to reach me.",
+  emails: [["School", "laurenzf@uci.edu"]],
   links: [["LinkedIn", "linkedin.com/in/laurenzfelix", "https://www.linkedin.com/in/laurenzfelix/"], ["GitHub", "github.com/laurenzf", "https://github.com/laurenzf"]]
 };
 /* Visitor stats: after making a GoatCounter account, paste its one-line script tag at the very end of index.html, just before </body>. */

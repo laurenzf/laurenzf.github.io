@@ -178,6 +178,10 @@ section.band + section.band { border-top: 1px solid var(--line); }
 
 /* Project cards */
 .pgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+@media (min-width: 761px) {
+  .pgrid > .pcard:last-child:nth-child(odd) { grid-column: 1 / -1; grid-template-columns: 1fr 1fr; grid-template-rows: none; }
+  .pgrid > .pcard:last-child:nth-child(odd) .cover { aspect-ratio: auto; height: 100%; min-height: 320px; border-bottom: 0; border-right: 1px solid var(--line); }
+}
 .gallery video { width: 100%; display: block; border-radius: 12px; border: 1px solid var(--line); background: #000; aspect-ratio: 16 / 9; object-fit: cover; }
 [hidden] { display: none !important; }
 .rphoto { margin: 4px 0 18px; }
@@ -202,22 +206,28 @@ section.band + section.band { border-top: 1px solid var(--line); }
 .mstats { border-top: 1px solid var(--line); }
 .mstats li { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 0.86rem; }
 .mstats .v { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.mstats .l { color: var(--muted); }
+.mstats .l { color: var(--muted); font-size: 0.8rem; line-height: 1.4; }
+.mstats li { display: grid; grid-template-columns: minmax(64px, auto) minmax(0, 1fr) auto; align-items: baseline; }
+.mstats li > :last-child:not(.l) { justify-self: end; }
 .open { display: inline-flex; align-items: center; gap: 8px; font-weight: 500; font-size: 0.93rem; background: none; border: 0; padding: 4px 0 0; cursor: pointer; justify-self: start; }
 .open::after { content: ""; position: absolute; inset: 0; border-radius: 18px; }
 .open .arr { transition: transform .2s; }
 .pcard:hover .open .arr { transform: translateX(4px); }
 
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 18px; }
+#projectsBody .cards { display: block; columns: 3 300px; column-gap: 18px; }
+#projectsBody .cards > .card { break-inside: avoid; margin-bottom: 18px; }
+.card details.note summary { cursor: pointer; color: var(--muted); font-size: 0.78rem; letter-spacing: 0.06em; }
+.card details.note p { margin-top: 10px; }
 .card { min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 24px; display: grid; gap: 16px; align-content: start; }
 .card { grid-template-columns: minmax(0, 1fr); }
 .card figure { margin: 0; display: grid; gap: 8px; }
 .card h3 { font-size: 1.2rem; letter-spacing: -0.02em; }
 .card .meta { color: var(--muted); font-size: 0.86rem; margin-top: 5px; }
 .spec { border-top: 1px solid var(--line); }
-.spec li { display: flex; flex-wrap: wrap; gap: 4px 12px; justify-content: space-between; align-items: baseline; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 0.9rem; }
+.spec li { display: grid; grid-template-columns: minmax(72px, 34%) minmax(0, 1fr); gap: 12px; align-items: baseline; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 0.9rem; }
 .spec .k { color: var(--muted); }
-.spec .val { display: inline-flex; gap: 8px; align-items: baseline; font-variant-numeric: tabular-nums; text-align: right; }
+.spec .val { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px 8px; align-items: baseline; font-variant-numeric: tabular-nums; text-align: right; }
 .cmedia { display: grid; gap: 8px; }
 .cmedia.n2 { grid-template-columns: 1fr 1fr; }
 .cmedia.n3 { grid-template-columns: 1fr 1fr 1fr; }
@@ -524,7 +534,7 @@ function pcard(p, i) {
       <span class="pill ${p.done ? "done" : "live"}">${esc(p.status)}</span>
       <div><h3>${esc(p.title)}</h3><p class="meta">${esc(p.meta)}</p></div>
       <p class="sum">${esc(p.summary)}</p>
-      <ul class="mstats">${p.stats.map(([v, l, k]) => `<li><span class="v">${esc(v)}</span>${kind(k)}</li>`).join("")}</ul>
+      <ul class="mstats">${p.stats.map(([v, l, k]) => `<li><span class="v">${esc(v)}</span><span class="l">${esc(l)}</span>${kind(k)}</li>`).join("")}</ul>
       <button class="open" type="button" data-open="${esc(p.id)}" aria-label="Open the ${esc(p.title)} case study">Open case study <span class="arr" aria-hidden="true">&rarr;</span></button>
     </div></article>`;
 }
@@ -536,10 +546,10 @@ function card(c) {
   const list = (c.images || []).filter(m => m.src), sheets = list.filter(m => m.paper), photos = list.filter(m => !m.paper);
   const imgs = sheets.map(m => `<div class="cmedia n1">${zoomFig(m)}</div>`).join("") +
     (photos.length ? `<div class="cmedia n${Math.min(photos.length, 3)}">${photos.map(m => zoomFig(m)).join("")}</div>` : "");
-  return `<article class="card"><div><h3>${esc(c.title)}</h3><p class="meta">${esc(c.meta)}</p></div><span class="pill live">${esc(c.status)}</span>
+  return `<article class="card"><span class="pill live">${esc(c.status)}</span><div><h3>${esc(c.title)}</h3><p class="meta">${esc(c.meta)}</p></div>
     <p>${esc(c.summary)}</p>${imgs}
     <ul class="spec">${c.spec.map(([k, v, t]) => `<li><span class="k">${esc(k)}</span><span class="val">${esc(v)} ${kind(t)}</span></li>`).join("")}</ul>
-    <p class="muted" style="font-size:0.9rem">${esc(c.note)}</p></article>`;
+    ${c.note ? (c.note.length > 400 ? `<details class="note"><summary class="mono">Build notes</summary><p class="muted" style="font-size:0.9rem">${esc(c.note)}</p></details>` : `<p class="muted" style="font-size:0.9rem">${esc(c.note)}</p>`) : ""}${(c.links || []).length ? `<div class="cta" style="margin:0">${c.links.map(([t, u]) => `<a class="btn sm" href="${esc(u)}">${esc(t)} &nearr;</a>`).join("")}</div>` : ""}</article>`;
 }
 $("projectsBody").innerHTML = head(SECTIONS.projects) +
   `<div class="legend" aria-label="What the number labels mean">${["tested", "simulated", "estimated", "designed", "planned"].map(kind).join("")}</div>
@@ -550,11 +560,11 @@ $("projectsBody").innerHTML = head(SECTIONS.projects) +
 /* Research */
 $("researchBody").innerHTML = head([RESEARCH.label, RESEARCH.title, RESEARCH.role]) +
   `<div class="research"><div class="prose"><span class="pill done">${esc(RESEARCH.status)}</span>${RESEARCH.photo ? `<figure class="rphoto"><img src="${esc(RESEARCH.photo.src)}" alt="${esc(RESEARCH.photo.alt || "")}" loading="lazy">${RESEARCH.photo.caption ? `<figcaption>${esc(RESEARCH.photo.caption)}</figcaption>` : ""}</figure>` : ""}${RESEARCH.body.map(p => `<p>${esc(p)}</p>`).join("")}
-     <div class="cta" style="margin-top:6px"><a class="btn solid" href="${esc(RESEARCH.paperUrl)}">Read the paper (PDF)</a>${RESEARCH.slidesUrl ? `<a class="btn" id="slidesBtn" hidden href="${esc(RESEARCH.slidesUrl)}">View the slides (PDF)</a>` : ""}</div></div>
+     <div class="cta" style="margin-top:6px"><a class="btn solid" href="${esc(RESEARCH.paperUrl)}">Read the literature review (PDF)</a>${RESEARCH.slidesUrl ? `<a class="btn" id="slidesBtn" hidden href="${esc(RESEARCH.slidesUrl)}">View the slides (PDF)</a>` : ""}</div></div>
    <ul class="facts">${RESEARCH.facts.map(([k, v]) => `<li><span class="mono">${esc(k)}</span><span>${esc(v)}</span></li>`).join("")}</ul></div>
    <div class="findings"><h3 class="mono">What I found</h3><ol>${RESEARCH.findings.map(f => `<li>${esc(f)}</li>`).join("")}</ol><p class="take silver">${esc(RESEARCH.conclusion)}</p></div>
    <div class="figs">${RESEARCH.figures.map((f, i) => zoomFig(Object.assign({ paper: true }, f), i === 0 ? "lead" : "")).join("")}</div>
-   <p class="cite">${esc(RESEARCH.paperTitle)} Laurenz Felix, Irvine Hacker Fab, November 2026. The data in these figures comes from the industry and academic sources cited in the paper.</p>
+   <p class="cite">${esc(RESEARCH.paperTitle)} Laurenz Felix, Irvine Hacker Fab, November 2026. The data in these figures comes from the industry and academic sources cited in the review.</p>
    ${(RESEARCH.also || []).length ? `<h3 class="mono sub-head">Also researching</h3><div class="cards">${RESEARCH.also.map(r => `<article class="card"><div><h3>${esc(r.title)}</h3><p class="meta">${esc(r.meta)}</p></div><span class="pill live">${esc(r.status)}</span><p>${esc(r.body)}</p>${r.slidesUrl ? `<p><a class="btn sm also-slides" hidden href="${esc(r.slidesUrl)}" target="_blank" rel="noopener">View my slides</a></p>` : ""}</article>`).join("")}</div>` : ""}`;
 
 /* The slides button appears only once the PDF has been uploaded. */

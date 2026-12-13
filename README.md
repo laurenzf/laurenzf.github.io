@@ -10,8 +10,9 @@ A static site with no build step. Open `index.html` in a browser to see it.
 | `index.html` | The engine: layout, Moon, rocket, Earth, project viewer | Rarely |
 | `images/` | Photos, figures, the Moon and Earth maps | Add files here |
 | `images/drawings/` | Your CAD and GD&T drawing exports (PNG or JPG) | Add files here |
-| `files/` | PDFs people can open: resume, paper, drawing PDFs | Add files here |
-| `source/Laurenz_Felix_Resume.tex` | LaTeX source of the resume (Jake's template). Paste into Overleaf to edit, then export the PDF to `files/` | When the resume changes |
+| `files/` | PDFs people can open: resume, literature review, slides, drawing PDFs | Add files here |
+
+The resume source (an HTML file you print to PDF) is kept outside this repo. Export the PDF as `files/Laurenz_Felix_Resume.pdf`.
 
 ## Common edits (all in `content.js`)
 
