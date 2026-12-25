@@ -4,7 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Laurenz Felix Portfolio</title>
-<meta name="description" content="Laurenz Felix. Chemical engineering student at UC Irvine who is working toward a career in space.">
+<meta name="description" content="Chemical engineering student at UC Irvine. Cold-gas thruster design, a thrust bench, and a Level 1 rocket. U.S. citizen, open to Summer 2027 internships.">
+<link rel="canonical" href="https://laurenzf.github.io/">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#050608">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://laurenzf.github.io/">
+<meta property="og:title" content="Laurenz Felix, Chemical Engineering, UC Irvine">
+<meta property="og:description" content="Chemical engineering student at UC Irvine. Cold-gas thruster design, a thrust bench, and a Level 1 rocket. U.S. citizen, open to Summer 2027 internships.">
+<meta property="og:image" content="https://laurenzf.github.io/images/share-card.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap">
@@ -16,7 +25,7 @@
    Single dark theme on purpose. All words and images come from content.js. */
 :root {
   --bg: #050608; --bg-2: #090b0f; --surface: #0e1116; --surface-2: #151922;
-  --ink: #eceef1; --muted: #8f949d; --faint: #5f646d; --line: #1c2029; --line-2: #2b303a;
+  --ink: #eceef1; --muted: #8f949d; --faint: #828892; --line: #1c2029; --line-2: #2b303a;
   --sheet: #ffffff;
   --silver: linear-gradient(172deg, #ffffff 0%, #e4e6ea 34%, #b3b8c0 66%, #81868f 100%);
   --silver-btn: linear-gradient(180deg, #f6f7f9 0%, #d3d6db 55%, #aeb3ba 100%);
@@ -60,7 +69,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .btn.solid { background: var(--silver-btn); color: #0b0c0f; border-color: transparent; box-shadow: 0 1px 0 rgba(255,255,255,0.6) inset, 0 8px 24px rgba(200,205,215,0.12); }
 .btn.solid:hover { transform: translateY(-1px); }
 .btn.sm { padding: 7px 14px; font-size: 0.85rem; }
-.pill { display: inline-flex; align-items: center; gap: 8px; padding: 4px 11px; border-radius: 999px; border: 1px solid var(--line-2); font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); justify-self: start; max-width: 100%; line-height: 1.35; }
+.pill { display: inline-flex; align-items: center; gap: 8px; padding: 4px 11px; border-radius: 999px; border: 1px solid var(--line-2); font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); justify-self: start; max-width: 100%; line-height: 1.35; }
 .pill::before { flex: none; }
 .pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
 .pill.done { color: var(--ink); }
@@ -72,7 +81,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .kind.k-designed { color: #d9dde3; border-color: rgba(220,225,232,0.28); }
 .kind.k-planned { color: #8f949d; border-style: dashed; }
 .legend { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: -6px 0 26px; }
-.legend .kind { font-size: 0.66rem; padding: 3px 9px; }
+.legend .kind { font-size: 0.72rem; padding: 3px 9px; }
 .pcard { cursor: pointer; }
 .pcard .cover img { transition: transform .5s ease; }
 .pcard:hover .cover img { transform: scale(1.03); }
@@ -80,7 +89,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .zoom:hover img { filter: brightness(1.06); }
 .totop { color: var(--muted); text-decoration: none; border: 1px solid var(--line-2); border-radius: 999px; padding: 6px 12px; font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; }
 .totop:hover { color: var(--ink); border-color: #4a515d; }
-.kind { font-family: var(--mono); font-size: 0.63rem; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line-2); padding: 1px 6px; border-radius: 4px; white-space: nowrap; }
+.kind { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line-2); padding: 1px 6px; border-radius: 4px; white-space: nowrap; }
 
 /* ---------- Hero ---------- */
 .hero { position: relative; background: #000; }
@@ -182,7 +191,7 @@ section.band + section.band { border-top: 1px solid var(--line); }
   .pgrid > .pcard:last-child:nth-child(odd) { grid-column: 1 / -1; grid-template-columns: 1fr 1fr; grid-template-rows: none; }
   .pgrid > .pcard:last-child:nth-child(odd) .cover { aspect-ratio: auto; height: 100%; min-height: 320px; border-bottom: 0; border-right: 1px solid var(--line); }
 }
-.gallery video { width: 100%; display: block; border-radius: 12px; border: 1px solid var(--line); background: #000; aspect-ratio: 16 / 9; object-fit: cover; }
+.gallery video { width: 100%; display: block; border-radius: 12px; border: 1px solid var(--line); background: #000; max-height: 70vh; object-fit: contain; }
 [hidden] { display: none !important; }
 .rphoto { margin: 4px 0 18px; }
 .rphoto img { width: 100%; border-radius: 14px; border: 1px solid var(--line); aspect-ratio: 3 / 2; object-fit: cover; object-position: 70% 40%; }
@@ -215,7 +224,7 @@ section.band + section.band { border-top: 1px solid var(--line); }
 .pcard:hover .open .arr { transform: translateX(4px); }
 
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 18px; }
-#projectsBody .cards { display: block; columns: 3 300px; column-gap: 18px; }
+#projectsBody .cards { display: block; columns: 2 340px; column-gap: 18px; }
 #projectsBody .cards > .card { break-inside: avoid; margin-bottom: 18px; }
 .card details.note summary { cursor: pointer; color: var(--muted); font-size: 0.78rem; letter-spacing: 0.06em; }
 .card details.note p { margin-top: 10px; }
@@ -336,7 +345,7 @@ dialog::backdrop { background: rgba(2,3,5,0.8); backdrop-filter: blur(8px); -web
 a.slot { text-decoration: none; color: var(--ink); border-style: solid; gap: 8px; }
 a.slot:hover { background: rgba(255,255,255,0.04); }
 .vsec { display: grid; gap: 14px; max-width: 72ch; align-content: start; }
-.vsec h4, .vlabel { font-family: var(--mono); font-size: 0.72rem; font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.vsec h3, .vlabel { font-family: var(--mono); font-size: 0.72rem; font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
 .vcols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 48px; align-items: start; }
 .vcols .vsec.wide { grid-column: 1 / -1; }
 .bullets { display: grid; gap: 9px; }
@@ -395,6 +404,41 @@ blockquote { margin: 0; padding-left: 18px; border-left: 2px solid #c9ccd2; font
   .viewer[open] { animation: none; }
   .pcard, .pcard .cover img { transition: none; }
 }
+
+/* ---------- Dec 24 2026 review fixes ---------- */
+.lightbox[open] { grid-template-columns: minmax(0, 1fr); }
+.lstage { grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
+.lstage.zoomed { grid-template: auto / auto; }
+.gallery figure:has(.paper) img { aspect-ratio: auto !important; object-fit: contain !important; }
+.rphoto img, .zoom img, .cmedia img, .figs img, .agal img, .gallery img { height: auto; }
+.card details.more summary { cursor: pointer; color: var(--muted); font-size: 0.78rem; letter-spacing: 0.06em; }
+.card details summary { padding: 12px 0; }
+.card details summary:hover { color: var(--ink); }
+.card details.more > .cmedia { margin-bottom: 14px; }
+.x { width: 44px; height: 44px; }
+.btn.sm, .totop { min-height: 44px; display: inline-flex; align-items: center; }
+.open { min-height: 44px; }
+@media (max-width: 760px) {
+  .nav .wrap { padding-inline: 16px; gap: 8px; }
+  .nav li:has(a[href="#skills"]), .nav li:has(a[href="#leadership"]) { display: none; }
+  .nav li a { padding: 12px 8px; font-size: 0.84rem; }
+  .gallery figure:has(.paper), .gallery figure:has(video) { grid-column: 1 / -1; }
+  .lbar .cap { white-space: normal; font-size: 0.8rem; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
+}
+@media print {
+  .nav, .rail, .play, #sky, #moon, #rocket, .telemetry, .cue { display: none !important; }
+  :root { --ink: #111; --muted: #444; --faint: #555; --line: #ccc; --line-2: #bbb; color-scheme: light; }
+  html, body, .hero, .card, .pcard, .stage-copy { background: #fff !important; }
+  .motion .hero, .stage { height: auto; min-height: 0; }
+  .motion .stage { position: static; }
+  .step { opacity: 1 !important; transform: none !important; grid-area: auto; }
+  .stage-copy { padding-block: 0 24px; }
+  html.rv .reveal { opacity: 1; transform: none; }
+  .silver { background: none; color: #111; -webkit-text-fill-color: #111; }
+  .pbody .sum, .hero .lede b, .avail, .kind { color: #111 !important; }
+  .card, .pcard { break-inside: avoid; }
+  section.band { padding-block: 28px; }
+}
 </style>
 </head>
 <body>
@@ -403,7 +447,7 @@ blockquote { margin: 0; padding-left: 18px; border-left: 2px solid #c9ccd2; font
   <div class="wrap">
     <a class="name" href="#top" id="navName">Laurenz Felix</a>
     <nav aria-label="Sections"><ul id="navlist"></ul></nav>
-    <a class="btn sm solid resume" id="navResume" href="#">Resume</a>
+    <a class="btn sm solid resume" id="navResume" href="files/Laurenz_Felix_Resume.pdf">Resume</a>
   </div>
 </header>
 
@@ -417,6 +461,7 @@ blockquote { margin: 0; padding-left: 18px; border-left: 2px solid #c9ccd2; font
 <canvas id="sky" aria-hidden="true"></canvas>
 
 <main id="top">
+  <noscript><div class="wrap" style="padding-block:110px 40px"><h1>Laurenz Felix</h1><p>Chemical engineering student, UC Irvine. This page needs JavaScript. <a href="files/Laurenz_Felix_Resume.pdf">Resume (PDF)</a> · <a href="mailto:laurenzf@uci.edu">laurenzf@uci.edu</a> · <a href="https://www.linkedin.com/in/laurenzfelix/">LinkedIn</a></p></div></noscript>
   <section class="hero" id="hero" aria-label="Introduction">
     <div class="stage">
       <canvas id="moon" aria-hidden="true"></canvas>
@@ -471,7 +516,6 @@ blockquote { margin: 0; padding-left: 18px; border-left: 2px solid #c9ccd2; font
 </dialog>
 
 <script src="content.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 /* ======================================================================
    ENGINE. Reads everything from content.js. You should not need to edit
@@ -488,6 +532,9 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const kind = k => k ? `<span class="kind k-${esc(k)}">${esc(k)}</span>` : "";
 const head = (sec, extra) => { const [l, t, s] = sec || []; return `<div class="band-head"><span class="mono">${esc(l)}</span>${t ? `<h2 class="silver">${esc(t)}</h2>` : ""}${(extra || s) ? `<p>${esc(extra || s)}</p>` : ""}</div>`; };
+/* Real pixel sizes, so photos hold their space while loading. A new photo works without an entry here. */
+const IMG_SIZE = {"images/drawings/kh-001-rev-c.jpg":[1363,850], "images/earth-cute.png":[1024,512], "images/edf-fixtures.jpg":[1000,1257], "images/edf-flight-board.png":[1318,1060], "images/edf-loadcell-rig.jpg":[1100,1091], "images/edf-mount-versions.jpg":[1200,1600], "images/edf-nacelle.jpg":[1200,1600], "images/edf-rig.jpg":[1400,1087], "images/edf-slide-rail.jpg":[1200,1600], "images/edf-static-fire-poster.jpg":[406,720], "images/headshot.jpg":[560,560], "images/kendama-fit.jpg":[1100,1466], "images/kendama-mounted.jpg":[1100,1466], "images/kendama-print.jpg":[1100,1466], "images/l1-avionics-sled.jpg":[1200,1600], "images/l1-bulkhead.jpg":[1200,1600], "images/l1-camera-module-cad.png":[914,624], "images/l1-omega-angles.jpg":[1600,1429], "images/l1-omega-concept.jpg":[1800,1013], "images/l1-openrocket-sim.png":[1650,1050], "images/l1-openrocket.png":[1480,230], "images/l1-sled-rings.jpg":[1200,1600], "images/maker-space.jpg":[1600,1200], "images/moon-1k.jpg":[1024,512], "images/moon-2k.jpg":[2048,1024], "images/pfas-fate.png":[1100,474], "images/pfas-presenting.jpg":[1800,1200], "images/pfas-resist-process.png":[1200,424], "images/pfas-timeline.png":[1300,396], "images/rover-final.jpg":[1500,999], "images/rover-holding.jpg":[1500,999], "images/rover-poster.jpg":[1500,999], "images/seds-dragsail-concept.jpg":[648,604], "images/thruster-expansion-ratio.png":[2100,644], "images/thruster-first-flowsim.png":[1280,575], "images/thruster-nozzle-section.png":[1020,806], "images/tvc-concept.png":[1498,1150], "images/workbench.jpg":[1200,1600]};
+const dim = src => IMG_SIZE[src] ? ` width="${IMG_SIZE[src][0]}" height="${IMG_SIZE[src][1]}"` : "";
 const two = n => String(n).padStart(2, "0");
 const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -525,7 +572,7 @@ $("railRocket").innerHTML = rocketSVG("r");
 /* Projects */
 function cover(p, i) {
   const first = p.cover ? ((p.images || []).find(m => m.src === p.cover) || { src: p.cover }) : (p.images || []).find(m => m.src);
-  if (first) return `<div class="cover"><img src="${esc(first.src)}" alt="" loading="lazy">${first.credit ? `<span class="credit mono">${esc(first.credit)}</span>` : ""}</div>`;
+  if (first) return `<div class="cover"><img src="${esc(first.src)}" alt=""${dim(first.src)} loading="lazy">${first.credit ? `<span class="credit mono">${esc(first.credit)}</span>` : ""}</div>`;
   return `<div class="cover blank"><span class="crosshair"></span><span class="mono note">Photos and drawings coming</span><span class="idx silver">${two(i + 1)}</span></div>`;
 }
 function pcard(p, i) {
@@ -540,15 +587,18 @@ function pcard(p, i) {
 }
 function zoomFig(m, cls) {
   const paper = m.paper ? " paper" : "";
-  return `<figure class="${cls || ""}"><button class="zoom${paper}" type="button" data-full="${esc(m.src)}" data-cap="${esc(m.caption || m.alt || "")}" data-sheet="${m.paper ? 1 : 0}"><img src="${esc(m.src)}" alt="${esc(m.alt || "")}" loading="lazy"></button>${m.caption ? `<figcaption>${esc(m.caption)}</figcaption>` : ""}</figure>`;
+  return `<figure class="${cls || ""}"><button class="zoom${paper}" type="button" data-full="${esc(m.src)}" data-cap="${esc(m.caption || m.alt || "")}" data-sheet="${m.paper ? 1 : 0}"><img src="${esc(m.src)}" alt="${esc(m.alt || "")}"${dim(m.src)} loading="lazy"></button>${m.caption ? `<figcaption>${esc(m.caption)}</figcaption>` : ""}</figure>`;
 }
+const specList = rows => `<ul class="spec">${rows.map(([k, v, t]) => `<li><span class="k">${esc(k)}</span><span class="val">${esc(v)} ${kind(t)}</span></li>`).join("")}</ul>`;
+/* Small builds show the first five specs. The rest, and images marked more: true, sit behind a tap. */
 function card(c) {
-  const list = (c.images || []).filter(m => m.src), sheets = list.filter(m => m.paper), photos = list.filter(m => !m.paper);
+  const all = (c.images || []).filter(m => m.src), list = all.filter(m => !m.more), more = all.filter(m => m.more), sheets = list.filter(m => m.paper), photos = list.filter(m => !m.paper);
   const imgs = sheets.map(m => `<div class="cmedia n1">${zoomFig(m)}</div>`).join("") +
     (photos.length ? `<div class="cmedia n${Math.min(photos.length, 3)}">${photos.map(m => zoomFig(m)).join("")}</div>` : "");
   return `<article class="card"><span class="pill live">${esc(c.status)}</span><div><h3>${esc(c.title)}</h3><p class="meta">${esc(c.meta)}</p></div>
     <p>${esc(c.summary)}</p>${imgs}
-    <ul class="spec">${c.spec.map(([k, v, t]) => `<li><span class="k">${esc(k)}</span><span class="val">${esc(v)} ${kind(t)}</span></li>`).join("")}</ul>
+    ${specList(c.spec.slice(0, 5))}
+    ${c.spec.length > 5 || more.length ? `<details class="more"><summary class="mono">${more.length ? "More specs and images" : "More specs"}</summary>${more.map(m => `<div class="cmedia n1">${zoomFig(m)}</div>`).join("")}${c.spec.length > 5 ? specList(c.spec.slice(5)) : ""}</details>` : ""}
     ${c.note ? (c.note.length > 400 ? `<details class="note"><summary class="mono">Build notes</summary><p class="muted" style="font-size:0.9rem">${esc(c.note)}</p></details>` : `<p class="muted" style="font-size:0.9rem">${esc(c.note)}</p>`) : ""}${(c.links || []).length ? `<div class="cta" style="margin:0">${c.links.map(([t, u]) => `<a class="btn sm" href="${esc(u)}">${esc(t)} &nearr;</a>`).join("")}</div>` : ""}</article>`;
 }
 $("projectsBody").innerHTML = head(SECTIONS.projects) +
@@ -559,7 +609,7 @@ $("projectsBody").innerHTML = head(SECTIONS.projects) +
 
 /* Research */
 $("researchBody").innerHTML = head([RESEARCH.label, RESEARCH.title, RESEARCH.role]) +
-  `<div class="research"><div class="prose"><span class="pill done">${esc(RESEARCH.status)}</span>${RESEARCH.photo ? `<figure class="rphoto"><img src="${esc(RESEARCH.photo.src)}" alt="${esc(RESEARCH.photo.alt || "")}" loading="lazy">${RESEARCH.photo.caption ? `<figcaption>${esc(RESEARCH.photo.caption)}</figcaption>` : ""}</figure>` : ""}${RESEARCH.body.map(p => `<p>${esc(p)}</p>`).join("")}
+  `<div class="research"><div class="prose"><span class="pill done">${esc(RESEARCH.status)}</span>${RESEARCH.photo ? `<figure class="rphoto"><img src="${esc(RESEARCH.photo.src)}" alt="${esc(RESEARCH.photo.alt || "")}"${dim(RESEARCH.photo.src)} loading="lazy">${RESEARCH.photo.caption ? `<figcaption>${esc(RESEARCH.photo.caption)}</figcaption>` : ""}</figure>` : ""}${RESEARCH.body.map(p => `<p>${esc(p)}</p>`).join("")}
      <div class="cta" style="margin-top:6px"><a class="btn solid" href="${esc(RESEARCH.paperUrl)}">Read the literature review (PDF)</a>${RESEARCH.slidesUrl ? `<a class="btn" id="slidesBtn" hidden href="${esc(RESEARCH.slidesUrl)}">View the slides (PDF)</a>` : ""}</div></div>
    <ul class="facts">${RESEARCH.facts.map(([k, v]) => `<li><span class="mono">${esc(k)}</span><span>${esc(v)}</span></li>`).join("")}</ul></div>
    <div class="findings"><h3 class="mono">What I found</h3><ol>${RESEARCH.findings.map(f => `<li>${esc(f)}</li>`).join("")}</ol><p class="take silver">${esc(RESEARCH.conclusion)}</p></div>
@@ -617,7 +667,7 @@ function block(b) {
   if (b.p) inner = `<p>${esc(b.p)}</p>`;
   if (b.quote) inner = `<blockquote><p>${esc(b.quote)}</p></blockquote>`;
   const wide = (b.p && b.p.length > 420) || b.quote ? " wide" : "";
-  return `<div class="vsec${wide}"><h4>${esc(b.h)}</h4>${inner}</div>`;
+  return `<div class="vsec${wide}"><h3>${esc(b.h)}</h3>${inner}</div>`;
 }
 function gallery(p) {
   const figs = (p.images || []).map(m => m.video
@@ -703,6 +753,7 @@ lightbox.addEventListener("click", e => { if (e.target === lightbox) lightbox.cl
     if (en.isIntersecting) links.forEach(a => a.setAttribute("aria-current", a.getAttribute("href") === "#" + en.target.id ? "true" : "false"));
   }), { rootMargin: "-45% 0px -50% 0px" });
   NAV.forEach(([id]) => $(id) && io.observe($(id)));
+  io.observe($("hero"));   // clears the highlight when you scroll back to the top
 })();
 
 /* Flight rail: leaves the Moon at the top of the page and lands on Earth at the bottom. */
@@ -729,6 +780,10 @@ lightbox.addEventListener("click", e => { if (e.target === lightbox) lightbox.cl
   layout();
 })();
 
+</script>
+<!-- The words above render first; the 3D Moon loads after, so a slow connection never blanks the page. -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
 /* ---------------- Moon and the hero rocket ---------------- */
 (function () {
   const root = document.documentElement, canvas = $("moon"), hero = $("hero"), stage = hero.querySelector(".stage");

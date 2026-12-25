@@ -34,9 +34,11 @@ The first photo in the list becomes the project's card cover. Each photo you add
 
 **Update "Currently".** `SITE.now`.
 
-**Show the SEDS trade study results** once your lead approves: set `showTeamDetails: true`.
+**SEDS trade study results** are not in this repo, because everything here is public. Once your lead approves, add them to the thruster block as `teamOnly: ["..."]` and set `showTeamDetails: true`.
 
-**Hide all dashed placeholders:** set `showPlaceholders: false`.
+**Shorten a small build card.** Only the first five `spec` rows show; the rest open with a tap. Add `more: true` to an image to move it there too.
+
+**Dashed placeholders** are off (`showPlaceholders: false`).
 
 ## If the page goes blank or shows a red bar
 
